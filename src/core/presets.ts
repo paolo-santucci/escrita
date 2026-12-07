@@ -74,7 +74,10 @@ export function presetById(id: string): Preset {
   return PRESETS.find((p) => p.id === id) ?? PRESETS[0];
 }
 
-/** The preset a language starts with: Italian for it*, pt-BR for Obsidian in Portuguese (Brazil), else Shunn. */
+/** The preset a language starts with: Italian for it*, pt-BR for any Portuguese, else Shunn. */
 export function presetForLanguage(language: string): Preset {
-  return /^it(?:[-_]|$)/i.test(language) ? ITALIAN : language === "pt-BR" ? PTBR : SHUNN;
+  const l = (language ?? "").trim().toLowerCase().replace(/_/g, "-");
+  if (l === "it" || l.startsWith("it-")) return ITALIAN;
+  if (l === "pt" || l.startsWith("pt-")) return PTBR;
+  return SHUNN;
 }

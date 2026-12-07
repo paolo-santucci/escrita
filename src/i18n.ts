@@ -41,7 +41,7 @@ export function fmt(n: number): string {
   return Math.round(n).toLocaleString(lang(), { useGrouping: true });
 }
 
-/** plural("goals.days", 1) → t("goals.days.one", { n: "1" }); anything else → ".other" (right for en and pt-BR, including 0). */
+/** plural("goals.days", 1) → t("goals.days.one", { n: "1" }); anything else → ".other" (right for en, pt-BR and it, including 0). */
 export function plural(base: string, n: number, vars: Record<string, string | number> = {}): string {
   return t(pluralKey(base, n), { n: fmt(n), ...vars });
 }

@@ -447,7 +447,7 @@ export const coreStrings: Strings = {
     "settings.lens.measures": "Medidas",
     "settings.lens.showDialogue": "Mostrar a parte de diálogo",
     "settings.lens.showReadability": "Mostrar a legibilidade",
-    "settings.lens.showReadability.desc": "Flesch adaptado ao português (Martins, 1996) Flesch em inglês ou Gulpease em italiano.",
+    "settings.lens.showReadability.desc": "Flesch adaptado ao português (Martins, 1996), Flesch em inglês ou Gulpease em italiano.",
     "settings.lens.showRhythm": "Mostrar o ritmo",
     "settings.lens.showRhythm.desc": "Uma barra por frase do parágrafo onde está o cursor, para ver uma sequência de frases do mesmo tamanho.",
     "settings.openHomeOnStartup": "Abrir ao iniciar",

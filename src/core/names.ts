@@ -92,10 +92,10 @@ function splitHyphen(w: string): string[] {
 /** Letters without accents, case kept: the comparison of a case-sensitive term (Q23). */
 const stripAccents = (s: string): string => s.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC").replace(/’/g, "'");
 
-/** The name titles ("Dona", "Dr"), normalized: the built-in tables for `lang` (both when null) plus the writer's extras (trailing dots dropped, blanks skipped). */
+/** The name titles ("Dona", "Dr"), normalized: the built-in tables for `lang` (pt, en and it when null) plus the writer's extras (trailing dots dropped, blanks skipped). */
 export function titleSet(lang: StemLang | null, extra: readonly string[]): Set<string> {
   const out = new Set<string>();
-  const langs: StemLang[] = lang ? [lang] : ["pt", "en"];
+  const langs: StemLang[] = lang ? [lang] : ["pt", "en", "it"];
   for (const l of langs) for (const t of NAME_TITLES[l]) out.add(normalizeWord(t));
   for (const t of extra) {
     const f = normalizeWord(t.replace(/\.+$/, "")).trim();
@@ -104,7 +104,7 @@ export function titleSet(lang: StemLang | null, extra: readonly string[]): Set<s
   return out;
 }
 
-/** `extraTitles` is the `nameTitles` setting; the built-in tables (core/name-titles.ts) are picked by `lang` (both when null). */
+/** `extraTitles` is the `nameTitles` setting; the built-in tables (core/name-titles.ts) are picked by `lang` (all three when null). */
 export function compileTerms(
   sources: readonly NameSource[],
   o: { lang: StemLang | null; extraTitles: readonly string[] },

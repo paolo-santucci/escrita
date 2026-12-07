@@ -22,7 +22,7 @@ export function countItalianSyllables(raw: string): number {
   let count = 0;
   for (const part of parts) {
     if (!VOWEL.test(part)) continue;
-    const known = EXCEPTIONS[part];
+    const known = Object.prototype.hasOwnProperty.call(EXCEPTIONS, part) ? EXCEPTIONS[part] : undefined;
     if (known !== undefined) { count += known; continue; }
     const w = part.replace(/qu(?=[aeiouàèéìòóù])/g, "qw")
       .replace(/([cg])i(?=[aouàòù])/g, "$1j");

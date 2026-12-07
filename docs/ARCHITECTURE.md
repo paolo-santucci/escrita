@@ -621,7 +621,7 @@ matches as its parts.
   first name, and leaves the occurrence for no one when more than one entry is still left.
 - **First names and titles.** For a character with `firstName` on, leading titles
   (`core/name-titles.ts`, Portuguese, English and Italian tables picked by the writing language,
-  both when it is "auto" with another locale, extended by `nameTitles`) are skipped and
+  all three when it is "auto" with another locale, extended by `nameTitles`) are skipped and
   the next word is a term when another word follows. The name minus its titles is also a
   term. Titles compare with accents kept.
 - **Ports.** `NamesPort` (`plugin.names`) holds one `NamesProvider`: `tableFor(path)` (the

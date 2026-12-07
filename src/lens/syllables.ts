@@ -140,7 +140,7 @@ function enWord(raw: string): number {
   }
   w = w.replace(/[^a-z]/g, "");
   if (w === "") return /\p{L}/u.test(raw) ? 1 : 0;
-  const known = EN_IRREGULAR[w];
+  const known = Object.prototype.hasOwnProperty.call(EN_IRREGULAR, w) ? EN_IRREGULAR[w] : undefined;
   if (known !== undefined) return known + extra;
   return enCount(w) + extra;
 }

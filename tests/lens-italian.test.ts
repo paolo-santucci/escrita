@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { segment } from "../src/core/markdown";
 import { stem } from "../src/core/stem";
 import { nameRuns } from "../src/core/name-runs";
-import { compileTerms, findNames } from "../src/core/names";
+import { compileTerms, findNames, titleSet } from "../src/core/names";
 import { sentences } from "../src/core/sentences";
 import { tokens } from "../src/core/tokens";
 import { lensLang } from "../src/lens/lang";
@@ -89,7 +89,12 @@ describe("Italian revision lens", () => {
     expect(defaultsFor("en").chaptersFolder).toBe("Chapters");
     expect(presetForLanguage("it-IT").id).toBe("it");
     expect(presetForLanguage("it").contentsLabel).toBe("Indice");
+    expect(presetForLanguage("pt-PT").id).toBe("ptbr");
     expect(presetForLanguage("en").id).toBe("shunn");
+    // With no language, the title table is the union of the three built-in sets.
+    expect(titleSet(null, []).has("dott")).toBe(true);
+    expect(titleSet(null, []).has("mrs")).toBe(true);
+    expect(titleSet(null, []).has("dona")).toBe(true);
   });
 });
 
