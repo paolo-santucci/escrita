@@ -66,6 +66,7 @@ describe("strings", () => {
       }
       it("has a pt-BR translation", () => {
         expect(s["pt-BR"]).toBeDefined();
+        expect(s.it).toBeDefined();
       });
     });
   }

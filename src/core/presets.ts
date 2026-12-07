@@ -49,7 +49,25 @@ export const PTBR: Preset = {
   startLabel: "Início",
 };
 
-export const PRESETS: readonly Preset[] = [SHUNN, PTBR];
+/** Italian manuscript preset, A4 with Italian labels. */
+export const ITALIAN: Preset = {
+  ...PTBR,
+  id: "it",
+  language: "it",
+  chapterHeading: "Capitolo {n}: {title}",
+  countLabel: {
+    words: "circa {n} parole",
+    characters: "circa {n} caratteri",
+    "characters-no-spaces": "circa {n} caratteri, spazi esclusi",
+  },
+  byline: "di {name}",
+  endMark: "FINE",
+  contentsLabel: "Indice",
+  coverLabel: "Copertina",
+  startLabel: "Inizio del contenuto",
+};
+
+export const PRESETS: readonly Preset[] = [SHUNN, PTBR, ITALIAN];
 
 /** The preset with this id, or the first one for an unknown id. */
 export function presetById(id: string): Preset {
@@ -58,5 +76,5 @@ export function presetById(id: string): Preset {
 
 /** The preset a language starts with: pt-BR for Obsidian in Portuguese (Brazil), else Shunn. */
 export function presetForLanguage(language: string): Preset {
-  return language === "pt-BR" ? PTBR : SHUNN;
+  return /^it(?:[-_]|$)/i.test(language) ? ITALIAN : language === "pt-BR" ? PTBR : SHUNN;
 }

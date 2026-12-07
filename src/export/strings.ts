@@ -70,6 +70,8 @@ export const exportStrings: Strings = {
     "export.preset.shunn.hint": "Letter, English",
     "export.preset.ptbr": "pt-BR",
     "export.preset.ptbr.hint": "A4, dialogue dash",
+    "export.preset.it": "Italiano",
+    "export.preset.it.hint": "A4, Italian",
 
     "export.where": "Writes {path}.",
     "export.where.note": "Short story: the title opens the first page, below the contact, with {count}.",
@@ -259,6 +261,8 @@ export const exportStrings: Strings = {
     "export.preset.shunn.hint": "Carta, inglês",
     "export.preset.ptbr": "pt-BR",
     "export.preset.ptbr.hint": "A4, travessão",
+    "export.preset.it": "Italiano",
+    "export.preset.it.hint": "A4, italiano",
 
     "export.where": "Grava {path}.",
     "export.where.note": "Conto: o título abre a primeira página, abaixo do contato, com {count}.",
@@ -447,6 +451,8 @@ export const exportStrings: Strings = {
     "export.preset.shunn.hint": "Letter, inglese",
     "export.preset.ptbr": "pt-BR",
     "export.preset.ptbr.hint": "A4, trattino di dialogo",
+    "export.preset.it": "Italiano",
+    "export.preset.it.hint": "A4, italiano",
     "export.where": "Scrive {path}.",
     "export.where.note": "Racconto: il titolo apre la prima pagina sotto i contatti, con {count}.",
     "export.where.book": "Frontespizio con {count}.",

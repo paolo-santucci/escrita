@@ -57,6 +57,7 @@ export function headingFormat(override: string, presetHeading: string): string {
 export function presetLabel(id: string): string {
   if (id === "shunn") return "Shunn";
   if (id === "ptbr") return "pt-BR";
+  if (id === "it") return "IT";
   if (id === "letter") return "Letter";
   if (id === "a4") return "A4";
   return id;

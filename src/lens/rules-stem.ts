@@ -3,6 +3,7 @@
 // rule is off; `analyze` filters.
 
 import { normalizeWord, stem } from "../core/stem";
+import { italianLexicalWord } from "../core/stem/it";
 import { isStopWord } from "../core/stem/stopwords";
 import type { StemLang } from "../core/stem";
 import type { Token } from "../core/tokens";
@@ -56,7 +57,7 @@ export function echoes(
     while (seg < sortedBreaks.length && sortedBreaks[seg] <= t.from) seg++;
     if (t.text.length < MIN_ECHO_TOKEN || !HAS_LETTER.test(t.text)) continue;
     const norm = normalizeWord(t.text);
-    if (isStopWord(norm, lang) || ignore.has(norm) || names.has(norm)) continue;
+    if (isStopWord(norm, lang) || (lang === "it" && isStopWord(italianLexicalWord(norm), lang)) || ignore.has(norm) || names.has(norm)) continue;
     if (seenNames.has(norm) && /^\p{Lu}/u.test(t.text)) continue;
     const key = stem(t.text, lang, "word");
     if (key.length < MIN_ECHO_STEM || ignore.has(key)) continue;
