@@ -34,7 +34,8 @@ export function foldHeading(s: string): string {
 export function sectionOf(line: string): Section | null | undefined {
   const m = /^ {0,3}#{1,6}[ \t]+(.*?)[ \t]*#*[ \t]*$/.exec(line);
   if (!m) return undefined; // not a heading
-  return HEADINGS[foldHeading(m[1])] ?? null; // null: another heading, skip what follows
+  const key = foldHeading(m[1]);
+  return Object.prototype.hasOwnProperty.call(HEADINGS, key) ? HEADINGS[key] : null; // null: another heading, skip what follows
 }
 
 /** Parse the note's text into the three lists. Entries keep their casing; duplicates (case-folded) keep the first. */

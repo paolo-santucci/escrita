@@ -217,7 +217,7 @@ export function crutches(toks: readonly Token[], mask: string, o: RuleOptions): 
 /** Per sentence: how many tokens (words) it holds and which paragraph it is in. */
 export interface SentenceLayout { words: Uint16Array; para: Int32Array }
 
-const BLANK_LINE = /\n[ \t]*\n/;
+const BLANK_LINE = /\r?\n[ \t]*\r?\n/;
 
 /**
  * The words of each sentence and its paragraph number (a blank line between two sentences
