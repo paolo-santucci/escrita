@@ -21,7 +21,7 @@ export function locale(): string {
 }
 
 export function lang(): string {
-  const l = locale().toLowerCase();
+  const l = locale().trim().toLowerCase().replace(/_/g, "-");
   if (l.startsWith("pt")) return "pt-BR";
   const exact = Object.keys(dicts).find((k) => k.toLowerCase() === l);
   if (exact) return exact;

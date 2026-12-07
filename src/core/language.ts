@@ -2,7 +2,7 @@
 // from defaults.ts in 1.1.1 so the settings table can name a language without importing the sets.
 
 /** The default sets Escrita ships. Order: the setup's language menu. */
-export const DEFAULTS_LANGUAGES = ["en", "pt-BR"] as const;
+export const DEFAULTS_LANGUAGES = ["en", "pt-BR", "it"] as const;
 export type DefaultsLanguage = typeof DEFAULTS_LANGUAGES[number];
 
 export function isDefaultsLanguage(v: unknown): v is DefaultsLanguage {
@@ -21,5 +21,6 @@ export function isDefaultsLanguage(v: unknown): v is DefaultsLanguage {
  */
 export function languageOf(obsidianLanguage: string | null | undefined): DefaultsLanguage {
   const l = typeof obsidianLanguage === "string" ? obsidianLanguage.trim().toLowerCase().replace(/_/g, "-") : "";
+  if (l === "it" || l.startsWith("it-")) return "it";
   return l === "pt" || l.startsWith("pt-") ? "pt-BR" : "en";
 }

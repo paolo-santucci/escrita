@@ -85,14 +85,14 @@ function deepFreeze<T>(v: T): T {
 function setOf(lang: DefaultsLanguage): LanguageDefaults {
   const out: Record<string, unknown> = {};
   for (const k of SET_KEYS) {
-    const row = SETTINGS_SCHEMA[k] as { default: unknown; ptBR: unknown };
-    out[k] = cloneValue(lang === "en" ? row.default : row.ptBR);
+    const row = SETTINGS_SCHEMA[k] as { default: unknown; ptBR: unknown; it: unknown };
+    out[k] = cloneValue(lang === "en" ? row.default : lang === "it" ? row.it : row.ptBR);
   }
   return out as unknown as LanguageDefaults;
 }
 
 /** The sets, frozen: read them, never hand them to live settings (use `overlayDefaults`). */
-export const LANGUAGE_DEFAULTS: Readonly<Record<DefaultsLanguage, Readonly<LanguageDefaults>>> = deepFreeze({ en: setOf("en"), "pt-BR": setOf("pt-BR") });
+export const LANGUAGE_DEFAULTS: Readonly<Record<DefaultsLanguage, Readonly<LanguageDefaults>>> = deepFreeze({ en: setOf("en"), "pt-BR": setOf("pt-BR"), it: setOf("it") });
 
 /**
  * `base` with one language's set laid over it: a complete, fresh settings object that
@@ -155,6 +155,14 @@ export const SETUP_NAMES: Readonly<Record<DefaultsLanguage, Readonly<SetupNames>
     examplePrefix: "Example · ",
     exampleStory: "Example · The crossing",
     exampleBook: "Example · The lighthouse",
+  },
+  it: {
+    homeNote: "Inizio.md",
+    storiesFolder: "Racconti",
+    booksFolder: "Libri",
+    examplePrefix: "Esempio · ",
+    exampleStory: "Esempio · La traversata",
+    exampleBook: "Esempio · Il faro",
   },
   "pt-BR": {
     homeNote: "Início.md",

@@ -650,7 +650,7 @@ function addSwitch(row: Setting, label: string, on: boolean, disabled: boolean, 
 /** "A and B" / "A, B and C" in the writer's language. */
 function listJoin(items: string[]): string {
   if (items.length < 2) return items.join("");
-  const and = lang() === "pt-BR" ? " e " : " and ";
+  const and = lang() === "pt-BR" || lang() === "it" ? " e " : " and ";
   return items.slice(0, -1).join(", ") + and + items[items.length - 1];
 }
 
