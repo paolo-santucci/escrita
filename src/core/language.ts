@@ -10,10 +10,11 @@ export function isDefaultsLanguage(v: unknown): v is DefaultsLanguage {
 }
 
 /**
- * The set for Obsidian's language: "pt-BR" for "pt", "pt-BR" and any other "pt-…" tag
- * (case and `_` ignored), else "en". Every Portuguese goes to pt-BR, as `lang()` in
- * i18n.ts does for the interface strings, so the defaults and the interface always
- * agree; Escrita has no European set (and its words are Brazilian on purpose).
+ * The set for Obsidian's language: "it" for "it", "it-IT" and any other "it-…" tag,
+ * "pt-BR" for "pt" and any other "pt-…" tag (case and `_` ignored), else "en". Every
+ * Portuguese goes to pt-BR, as `lang()` in i18n.ts does for the interface strings, so the
+ * defaults and the interface always agree; Escrita has no European set (and its words are
+ * Brazilian on purpose).
  *
  * Where the language is read: from `locale()` in i18n.ts, that is Obsidian's
  * `getLanguage()` (since 1.0; `minAppVersion` is 1.13.0 since 1.0.3). An empty or missing value

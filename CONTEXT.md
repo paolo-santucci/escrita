@@ -8,7 +8,7 @@ them; when this file and a doc disagree, the doc wins (and fix this file).
 
 An Obsidian plugin for fiction writers (TypeScript, CodeMirror 6, esbuild, vitest),
 inspired by NEO. Public and generic: any vault, any language, theme-friendly,
-mobile-safe (`isDesktopOnly: false`). Portuguese first (pt-BR, English and Italian strings).
+mobile-safe (`isDesktopOnly: false`). Three locales: pt-BR first, then English and Italian.
 It is the **writing and revision** plugin; planning boards (corkboard, plot grid,
 beat sheets) belong to StoryLine, and Escrita doesn't compete there.
 

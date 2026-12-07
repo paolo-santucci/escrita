@@ -53,7 +53,7 @@ export function headingFormat(override: string, presetHeading: string): string {
 
 // ------------------------------------------------------------------ names
 
-/** Fixed file-name label of a preset: "Shunn", "pt-BR", and the screenplay pages "Letter" and "A4" (the same in every language). */
+/** Fixed file-name label of a preset: "Shunn", "pt-BR", "IT", and the screenplay pages "Letter" and "A4" (the same in every language). */
 export function presetLabel(id: string): string {
   if (id === "shunn") return "Shunn";
   if (id === "ptbr") return "pt-BR";

@@ -125,7 +125,7 @@ export function droppedIn(doc: ExportDoc): { part: number; dropped: Manuscript["
  * convert (DOCX: twentieths of a point). Templates use `{name}` slots.
  */
 export interface Preset {
-  /** "shunn", "pt-BR", "it"; also the file name suffix: `<title> (<label>).docx` (Q3) */
+  /** "shunn", "ptbr", "it"; also the file name suffix: `<title> (<label>).docx` (Q3) */
   id: string;
   /** BCP 47 tag of the manuscript: "en-US", "pt-BR", "it" (DOCX `w:lang`, number formatting) */
   language: string;

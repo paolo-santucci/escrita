@@ -39,7 +39,7 @@ type Lang<V> = { lang?: never; ptBR?: never; it?: never } | { lang: "word" | "in
 /**
  * One setting. `lang: "word"` keys are in the language sets and offered by the setup (their
  * order is `WORD_KEYS` in core/defaults.ts); `"install"` keys are in the sets but only an install
- * takes them. Both need a `ptBR` value.
+ * takes them. Each needs a `ptBR` and an `it` value.
  */
 export type Row<V> = { default: V; kind: Kind<V>; readBy: ReadBy } & Lang<V>;
 export type SettingsSchema = { [K in keyof EscritaSettings]-?: Row<EscritaSettings[K]> };

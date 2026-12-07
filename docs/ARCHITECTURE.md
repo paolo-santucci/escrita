@@ -560,7 +560,7 @@ lens now; the universe (U 1.2, U 1.4) reuses it without importing the lens.
     kept).
   - it: the published Snowball Italian algorithm (BSD-3-Clause, see
     `THIRD_PARTY_NOTICES.md`): elision, prelude, RV/R1/R2, the standard suffixes
-    (`-zione`, `-mente`, `-ità`, …), the verb suffixes, the final vowel and `-ch`/`-gh`.
+    (`-azione`/`-uzione`/`-usione`, `-mente`, `-ità`, …), the verb suffixes, the final vowel and `-ch`/`-gh`.
     It reproduces the official 37,426-word `voc.txt`/`output.txt` corpus exactly; the
     measurement is in `docs/ITALIAN-NLP-AUDIT.md`. `italianLexicalWord` offers a lexical
     elision view (`l'amore` → `amore`, `coll'acqua` → `acqua`) for the rules, without
@@ -1673,7 +1673,7 @@ The file imports only leaf core files (and `EscritaSettings` as a type); never `
 `./defaults`, which import it. Shared helpers it needs moved to core with it: `core/entry-kinds.ts`,
 `core/language.ts`, and `listsPath`, `normalizeNotePath` and `cleanVaultFolder` in `core/paths.ts`.
 `tests/settings-imports.test.ts` fails if a core file imports a module folder, and
-`tests/settings-schema.test.ts` loads every row in both sets. Normalizers must be idempotent
+`tests/settings-schema.test.ts` loads every row in every set. Normalizers must be idempotent
 (`normalizeSettings` runs twice on a fresh install).
 
 ## Default sets (`core/defaults.ts`, 1.0)
@@ -2426,7 +2426,7 @@ this module reads the vault, calls the writer and writes the file.
 - **Tests.** `tests/export-*.test.ts` (logic, source, Markdown, DOCX unzipped through
   `tests/support/zip-reader.ts`, title page, Fountain, screenplay), `tests/lifecycle-export*.test.ts`
   (lifecycle, modal, preview, renames, screenplay), and for the core
-  `classify-form`, `export-formats`, `fountain`, `screenplay-pages`, `pdf` and `screenplay-pdf`. Strings in `strings.ts` (English and pt-BR), styles in `styles.css`.
+  `classify-form`, `export-formats`, `fountain`, `screenplay-pages`, `pdf` and `screenplay-pdf`. Strings in `strings.ts` (English, pt-BR and Italian), styles in `styles.css`.
 
 ### submissions (`src/submissions/`, 0.8)
 
@@ -2916,7 +2916,7 @@ ROADMAP-universe.md (Modes, 1.1, 1.3, 1.5). No network.
   thread, Create universe entry, Close thread, Move this book's entries to the universe.
   The migration also shows in a book note's file menu in universe mode.
 - **Strings.** `strings.ts` (commands, settings), `view-strings.ts`, `create-strings.ts`
-  and `migrate-strings.ts`, each with English and pt-BR; the type labels are the writer's
+  and `migrate-strings.ts`, each with English, pt-BR and Italian; the type labels are the writer's
   own and default to the localized names. Styles: `styles.css`, `view.css`, `create.css`,
   `migrate.css`, all `escrita-` classes on Obsidian variables, touch targets at least
   32px.

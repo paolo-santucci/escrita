@@ -1,5 +1,5 @@
 // The word lists note (0.5 plan Q10, Q11, Q14). Pure: no obsidian imports.
-// Three headings, in Portuguese or English, hold one entry per line.
+// Three headings, in Portuguese, English or Italian, hold one entry per line.
 
 import type { LensLang, Lists } from "./types";
 import { listsPath } from "./settings";

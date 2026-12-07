@@ -56,8 +56,9 @@ This review found and fixed the following.
   its non-adverb exceptions.
 - **Names.** Sentence-initial `Mario`/`Maria` no longer echo each other when no names list
   exists: capitalised Italian pairs that differ only in the final vowel are kept apart.
-  The earlier occurrence stays in the window, so a real repetition of the same name is
-  still found. `d'Andrea`/`L'Andrea`/`un'Elena` are read through their tails; `D'Angelo` and
+  The earlier occurrence stays in the window, so a later `Mario` is still found; a
+  `Maria` immediately after `Mario` is conservatively skipped, including a following
+  `Maria`, which is the accepted price of not conflating the two names. `d'Andrea`/`L'Andrea`/`un'Elena` are read through their tails; `D'Angelo` and
   registered `L'Aquila`, `Dell'Olio`, `Gabriele d'Annunzio` stay whole. `Gabriele
   d'Annunzio` remains one name run. The independent review also found that capital
   `D'Andrea`, `D'Angelo` and `D'Elia` were flagged as variants of the listed first names
