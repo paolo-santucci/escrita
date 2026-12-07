@@ -90,4 +90,28 @@ describe("lens names rule on the universe-names fixture", () => {
     });
     expect(r).toEqual([]);
   });
+
+  it.each([
+    { order: "registered first", forms: ["L'Aquila", "Aquila"] },
+    { order: "unregistered first", forms: ["Aquila", "L'Aquila"] },
+  ])("only flags bare Aquila in mixed written forms ($order)", ({ forms }) => {
+    const block = forms.map((form) => `vedo ${form}. `).join("");
+    const text = block.repeat(NEW_NAME_IN_NOTE);
+    const md = segment(text);
+    const mask = namesMask(md);
+    const known = (name: string) => foldName(name) === foldName("L'Aquila");
+    const matches = newNames(tokens(mask), sentences(mask, md, "it"), mask, {
+      lang: "it",
+      lists: { crutch: [], names: [], ignore: [] },
+      newName: { notNames: [], query: { known, works: () => 0 } },
+    });
+    const first = block.indexOf("vedo Aquila") + "vedo ".length;
+    expect(matches).toEqual(Array.from({ length: NEW_NAME_IN_NOTE }, (_, i) => ({
+      rule: "newName",
+      kind: "base",
+      from: first + i * block.length,
+      to: first + i * block.length + "Aquila".length,
+      text: "Aquila",
+    })));
+  });
 });

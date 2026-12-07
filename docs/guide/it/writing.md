@@ -305,7 +305,7 @@ Esegui **Inserisci segnaposto** per aggiungere il marcatore dove sei. Puoi asseg
 - **Nell'editor** un segnaposto compare come una piccola pastiglia rossa. In Live Preview, con il cursore altrove, il `%% XXX:` e il `%%` sono nascosti e il marcatore compare come etichetta. Metti il cursore su di esso per vedere il testo grezzo.
 - **Nell'esplora file** una nota con segnaposto riceve un pallino, e nella scaletta un capitolo riceve un badge con il conteggio.
 - **Segnaposto successivo in questa nota** e **Segnaposto precedente in questa nota** ci passano uno dopo l'altro.
-- **Apri segnaposto** apre il pannello **Segnaposto**. Li elenca per **Questo libro** o **Tutte le note**. Fai clic su uno per andarci. Il pulsante che lo risolve toglie il marcatore dalla nota, dopo che hai compilato la risposta.
+- **Apri il pannello dei segnaposto** apre il pannello **Segnaposto**. Li elenca per **Questo libro** o **Tutte le note**. Fai clic su uno per andarci. Il pulsante che lo risolve toglie il marcatore dalla nota, dopo che hai compilato la risposta.
 - **Fermano la pubblicazione.** Il controllo di pubblicazione si ferma su un segnaposto rimasto in una nota (vedi [Pubblicazione](publishing.md)).
 
 Impostazioni, nella sezione Segnaposto: **Marcatore segnaposto** (la parola, `XXX` per impostazione predefinita) e **Contrassegna i file con segnaposto nell'esplora file**.
