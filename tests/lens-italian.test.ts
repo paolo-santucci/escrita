@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { segment } from "../src/core/markdown";
 import { stem } from "../src/core/stem";
+import { nameRuns } from "../src/core/name-runs";
+import { compileTerms, findNames } from "../src/core/names";
+import { sentences } from "../src/core/sentences";
+import { tokens } from "../src/core/tokens";
 import { lensLang } from "../src/lens/lang";
 import { analyze, measuresFor, type AnalyzeOptions } from "../src/lens/analyze";
 import { parseLists, starterNote } from "../src/lens/lists";
@@ -13,7 +18,7 @@ import { defaultsFor } from "../src/settings";
 const options: AnalyzeOptions = {
   lang: "it", rules: new Set(RULES), echoWindow: 40, longSentence: 45,
   lists: parseLists("## Parole ricorrenti\na un tratto\n## Nomi\nElena\n## Ignora\nserenamente"),
-  skipQuotes: true, quoteStyle: "curly", paragraphStyle: "blank",
+  skipQuotes: true, quoteStyle: "guillemets", paragraphStyle: "blank",
 };
 const run = (text: string) => analyze(segment(text), options);
 
@@ -56,6 +61,11 @@ describe("Italian revision lens", () => {
     expect(readability(100, 5, 200, "it", 500)?.raw).toBe(54);
     expect(readability(100, 5, 400, "it", 500)?.raw).toBe(54);
     expect(readability(99, 5, 200, "it", 500)).toBeNull();
+    expect(readability(100, 2, 200, "it", 500)).toBeNull();
+    expect(readability(100, 100, 0, "it", 0)).toMatchObject({ raw: 389, score: 100, band: "veryEasy" });
+    expect(readability(100, 3, 0, "it", 5000)).toMatchObject({ raw: -402, score: 0, band: "veryHard" });
+    expect(bandOf(79.6, "it")).toBe("veryEasy");
+    expect(bandOf(79.4, "it")).toBe("easy");
     expect(bandOf(80, "it")).toBe("veryEasy");
     expect(bandOf(60, "it")).toBe("easy");
     expect(bandOf(40, "it")).toBe("hard");
@@ -80,5 +90,176 @@ describe("Italian revision lens", () => {
     expect(presetForLanguage("it-IT").id).toBe("it");
     expect(presetForLanguage("it").contentsLabel).toBe("Indice");
     expect(presetForLanguage("en").id).toBe("shunn");
+  });
+});
+
+describe("Italian audit regressions", () => {
+  it("does not echo elided c'era, or known and inferred elided names", () => {
+    expect(run("C'era una casa. C'era un giardino.").matches.filter((m) => m.rule === "echo")).toEqual([]);
+    const named = { ...options, lists: parseLists("## Nomi\nAndrea\nElena") };
+    expect(analyze(segment("Andrea parlò. d'Andrea tacque."), named).matches.filter((m) => m.rule === "echo")).toEqual([]);
+    expect(analyze(segment("Poi Andrea parlò. d'Andrea tacque."), named).matches.filter((m) => m.rule === "echo")).toEqual([]);
+    // Inference alone must protect a repeated elided name, with no list at all.
+    const empty = { ...options, lists: parseLists("") };
+    expect(analyze(segment("Poi d'Andrea parlò. d'Andrea tacque."), empty).matches.filter((m) => m.rule === "echo")).toEqual([]);
+  });
+
+  it("keeps Italian final-vowel name pairs apart and protects L'Andrea", () => {
+    const named = { ...options, lists: parseLists("## Nomi\nMario\nAndrea") };
+    const r = analyze(segment("Mario rise. Maria pianse. L'Andrea arrivò."), named);
+    expect(r.matches.filter((m) => m.rule === "name")).toEqual([]);
+  });
+
+  it("reads d'Andrea and L'Andrea as name runs but keeps D'Angelo literal", () => {
+    const text = "Poi d'Andrea arrivò. L'Andrea sorrise. La voce di D'Angelo tacque.";
+    const md = segment(text);
+    const runs = nameRuns(tokens(text), sentences(text, md, "it"), text, "it");
+    expect(runs.map((r) => r.text)).toEqual(["Andrea", "Andrea", "D'Angelo"]);
+    expect(runs[0].from).toBe(text.indexOf("Andrea"));
+    expect(runs[1].from).toBe(text.indexOf("Andrea", runs[0].to));
+    expect(runs[2].from).toBe(text.indexOf("D'Angelo"));
+  });
+
+  it("keeps a multiword run together across d'Annunzio", () => {
+    const text = "Poi Gabriele d'Annunzio parlò.";
+    const md = segment(text);
+    const runs = nameRuns(tokens(text), sentences(text, md, "it"), text, "it");
+    expect(runs.map((r) => r.text)).toEqual(["Gabriele d'Annunzio"]);
+    expect(runs[0].from).toBe(text.indexOf("Gabriele"));
+    expect(runs[0].to).toBe(text.indexOf("d'Annunzio") + "d'Annunzio".length);
+  });
+
+  it("matches Elena in d'Elena and keeps D'Angelo literal", () => {
+    const table = compileTerms([
+      { id: "elena", name: "Elena", aliases: [], person: true, firstName: true, caseSensitive: false, ignore: [] },
+      { id: "angelo", name: "D'Angelo", aliases: [], person: false, firstName: false, caseSensitive: false, ignore: [] },
+    ], { lang: "it", extraTitles: [] });
+    const text = "Poi d'Elena e D'Angelo.";
+    const occ = findNames(text, table);
+    expect(occ.map((o) => o.text)).toEqual(["d'Elena", "D'Angelo"]);
+    expect(occ[0].from).toBe(text.indexOf("d'Elena"));
+    expect(occ[1].from).toBe(text.indexOf("D'Angelo"));
+  });
+
+  it("keeps exact registered L'Aquila, Dell'Olio and Gabriele d'Annunzio", () => {
+    for (const name of ["L’Aquila", "Dell’Olio", "Gabriele d’Annunzio"]) {
+      const table = compileTerms([
+        { id: name, name, aliases: [], person: false, firstName: false, caseSensitive: false, ignore: [] },
+      ], { lang: "it", extraTitles: [] });
+      const text = `Visitò ${name}.`;
+      const occ = findNames(text, table);
+      expect(occ.map((o) => o.text), name).toEqual([name]);
+      expect(occ[0].from, name).toBe(text.indexOf(name));
+      expect(occ[0].candidates.some((c) => c.exact), name).toBe(true);
+    }
+  });
+
+  it("prefers an exact registered name over the elided alternate", () => {
+    const table = compileTerms([
+      { id: "full", name: "Gabriele d’Annunzio", aliases: [], person: false, firstName: false, caseSensitive: false, ignore: [] },
+      { id: "tail", name: "Annunzio", aliases: [], person: false, firstName: false, caseSensitive: false, ignore: [] },
+    ], { lang: "it", extraTitles: [] });
+    const text = "Visitò Gabriele d’Annunzio.";
+    const occ = findNames(text, table);
+    expect(occ).toHaveLength(1);
+    expect(occ[0].text).toBe("Gabriele d’Annunzio");
+    expect(occ[0].candidates.some((c) => c.exact && c.id === "full")).toBe(true);
+  });
+
+  it("keeps reverendo, dividendo and rimando out of gerunds", () => {
+    const r = run("Il reverendo lesse il dividendo e tornò al rimando, leggendo piano.");
+    expect(r.matches.filter((m) => m.rule === "gerund").map((m) => m.text)).toEqual(["leggendo"]);
+  });
+
+  it("does not read ordinary present-tense verbs, nouns and adjectives as gerunds", () => {
+    const text = "Vendo la casa al mare. Prendo il treno e scendo alla stazione. "
+      + "Il cielo era blando; il crescendo musicale e un glissando. "
+      + "Un educando, un laureando, un dottorando e un referendo. "
+      + "Rendo grazie, attendo il treno, difendo la scelta.";
+    expect(run(text).matches.filter((m) => m.rule === "gerund" && m.kind === "base")).toEqual([]);
+  });
+
+  it("still marks real Italian gerunds, including enclitics and chains", () => {
+    const r = run("Leggendo il giornale, andando al lavoro e finendo tardi, chiedendosi perché, facendolo ancora.");
+    expect(r.matches.filter((m) => m.rule === "gerund" && m.kind === "base").map((m) => m.text))
+      .toEqual(["Leggendo", "andando", "finendo", "chiedendosi", "facendolo"]);
+    expect(r.matches.some((m) => m.rule === "gerund" && m.kind === "chain")).toBe(true);
+  });
+
+  it("keeps -mente words that are not adverbs out of the adverb rule", () => {
+    const r = run("La mente era lucida, l'uomo clemente e il ricordo demente; parlò silenziosamente.");
+    expect(r.matches.filter((m) => m.rule === "adverb").map((m) => m.text)).toEqual(["silenziosamente"]);
+  });
+
+  it("never reads quando, secondo, comando, stupendo or clemente as gerunds or adverbs", () => {
+    const r = run("Quando comando, secondo me, il finale è stupendo e l'uomo è clemente.");
+    expect(r.matches.filter((m) => m.rule === "gerund" || m.rule === "adverb")).toEqual([]);
+  });
+
+  it("does not echo common Italian function words", () => {
+    const r = run("Secondo me è giusto. Secondo lui no. Perciò tornò. Perciò restò. Tuttavia sorrise. Tuttavia tacque.");
+    expect(r.matches.filter((m) => m.rule === "echo")).toEqual([]);
+  });
+
+  it("counts strong-vowel + glide + vowel words", () => {
+    for (const [word, count] of Object.entries({ paio: 2, noia: 2, operaio: 4, maiale: 3, aiuto: 3 })) {
+      expect(syllables(word, "it"), word).toBe(count);
+    }
+  });
+
+  it("counts unmarked stressed i before a final vowel, without breaking storia/spiaggia or regia", () => {
+    const words = {
+      Maria: 3, Marie: 3, Lucia: 3, Lucie: 3, bugia: 3, bugie: 3,
+      magia: 3, magie: 3, regia: 2, regie: 2, farmacia: 4, farmacie: 4,
+      energia: 4, energie: 4, allegria: 4, allegrie: 4, nostalgia: 4, nostalgie: 4,
+      storia: 2, varia: 2, spiaggia: 2, camicia: 3,
+    };
+    for (const [word, count] of Object.entries(words)) expect(syllables(word, "it"), word).toBe(count);
+  });
+
+  it("reads the Italian narrative fixture with exact offsets and no forbidden findings", () => {
+    const fixture = readFileSync(new URL("./fixtures/lens/racconto.it.md", import.meta.url), "utf8");
+    const r = analyze(segment(fixture), options);
+    const echo = r.matches.filter((m) => m.rule === "echo" && m.text === "Camminando");
+    expect(echo).toHaveLength(1);
+    expect(echo[0].from).toBe(fixture.indexOf("Camminando"));
+    expect(fixture.slice(echo[0].from, echo[0].to)).toBe("Camminando");
+    expect(fixture.slice(echo[0].related!.from, echo[0].related!.to)).toBe("camminava");
+
+    for (const w of ["lentamente", "silenziosamente", "leggendo", "chiedendosi", "fissando", "ascoltando", "stringendo", "case"]) {
+      const m = r.matches.find((x) => x.text === w);
+      expect(m, w).toBeDefined();
+      expect(fixture.slice(m!.from, m!.to)).toBe(w);
+      expect(m!.from).toBe(fixture.indexOf(w));
+    }
+
+    const open = fixture.indexOf("%%");
+    const close = fixture.indexOf("%%", open + 2);
+    for (const m of r.matches) expect(m.from >= close || m.to <= open, m.text).toBe(true);
+    for (const bad of ["quando", "comando", "stupendo"]) expect(r.matches.some((m) => m.text === bad)).toBe(false);
+
+    const crutches = r.matches.filter((m) => m.rule === "crutch");
+    expect(crutches.map((m) => m.text)).toEqual(["A un tratto", "A un tratto"]);
+    expect(crutches[0].from).toBe(fixture.indexOf("A un tratto"));
+    expect(crutches[1].from).toBe(fixture.indexOf("A un tratto", crutches[0].to));
+    expect(r.measures.readability?.band).toBe("easy");
+    // The fixture uses Italian guillemets: with the guillemets quote style the
+    // dialogue share counts the quoted turns, not zero.
+    expect(r.measures.speech).toBeGreaterThan(0);
+  });
+
+  it("reads un'Elena and all'Andrea as runs with the tail's offsets", () => {
+    const text = "Poi un'Elena sorrise e all'Andrea parlò.";
+    const md = segment(text);
+    const runs = nameRuns(tokens(text), sentences(text, md, "it"), text, "it");
+    expect(runs.map((r) => r.text)).toEqual(["Elena", "Andrea"]);
+    expect(runs[0].from).toBe(text.indexOf("Elena"));
+    expect(runs[1].from).toBe(text.indexOf("Andrea"));
+  });
+
+  it("keeps Italian abbreviations and month names inside a sentence", () => {
+    const text = "Il dott. Rossi arrivò il 12 gen. 2026 con la sig.ra Bianchi. Poi partirono.";
+    expect(sentences(text, segment(text), "it")).toHaveLength(2);
+    expect(sentences("Vedi la pag. 12 e la fig. 3. Poi chiudi.", segment("Vedi la pag. 12 e la fig. 3. Poi chiudi."), "it")).toHaveLength(2);
   });
 });

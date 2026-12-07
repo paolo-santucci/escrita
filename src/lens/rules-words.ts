@@ -7,11 +7,12 @@
 // its `text` is the words joined by single spaces; offsets are always exact.
 
 import { findPhrase, tokens, type Token } from "../core/tokens";
-import { normalizeWord } from "../core/stem";
+import { normalizeWord, type StemLang } from "../core/stem";
 import { splitClitic } from "../core/stem/pt";
-import { italianLexicalWord, italianGerundBase } from "../core/stem/it";
+import { italianLexicalWord, italianGerundBase, italianNameElisionTail } from "../core/stem/it";
 import type { Sentence } from "../core/sentences";
 import type { Lexicon, Match, RuleOptions } from "./types";
+import { stemLang } from "./lang";
 
 const UPPER = /^\p{Lu}/u;
 
@@ -67,12 +68,16 @@ function span(toks: readonly Token[], i: number, j: number): { from: number; to:
 /**
  * Words the note itself shows to be names: capitalized somewhere in mid-sentence.
  * A sentence-initial *Fernando* is then a name too, with no list to keep (rule 3).
+ * For Italian, an elided `d'Andrea`/`L'Andrea` also infers the name tail, even at a
+ * sentence start, because the capitalized tail is stronger evidence than the prefix.
  */
-export function inferredNames(toks: readonly Token[], sents: readonly Sentence[]): Set<string> {
+export function inferredNames(toks: readonly Token[], sents: readonly Sentence[], lang: StemLang | null = null): Set<string> {
   const lay = layout(toks, sents);
   const out = new Set<string>();
   for (let i = 0; i < toks.length; i++) {
-    if (isMidSentenceCapital(toks[i], lay.first[i])) out.add(normalizeWord(toks[i].text));
+    const tail = lang === "it" ? italianNameElisionTail(toks[i].text) : null;
+    if (tail && UPPER.test(tail)) out.add(normalizeWord(tail));
+    else if (isMidSentenceCapital(toks[i], lay.first[i])) out.add(normalizeWord(toks[i].text));
   }
   return out;
 }
@@ -132,7 +137,7 @@ export function gerunds(toks: readonly Token[], sents: readonly Sentence[], o: R
   }
 
   const names = nameSet(o);
-  const seenNames = inferredNames(toks, sents);
+  const seenNames = inferredNames(toks, sents, stemLang(o.lang));
   const exceptions = new Set(lex.gerundExceptions);
   const ir = new Set(lex.irForms);
   const estar = new Set(lex.estarForms);

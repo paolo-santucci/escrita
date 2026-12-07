@@ -3,7 +3,7 @@
 // rule is off; `analyze` filters.
 
 import { normalizeWord, stem } from "../core/stem";
-import { italianLexicalWord } from "../core/stem/it";
+import { italianLexicalWord, italianNameElisionTail } from "../core/stem/it";
 import { isStopWord } from "../core/stem/stopwords";
 import type { StemLang } from "../core/stem";
 import type { Token } from "../core/tokens";
@@ -23,6 +23,18 @@ function listWords(entries: readonly string[]): string[] {
     }
   }
   return out;
+}
+
+/**
+ * The lexical form of an Italian token for stop-word and name comparisons.
+ * `l'amore` and `d'Andrea` become `amore`/`andrea`, while a capital bare D keeps
+ * the whole literal: D'Angelo and D'Andrea are surnames, not articles.
+ */
+function italianLexical(raw: string): string {
+  const tail = italianNameElisionTail(raw);
+  if (tail) return normalizeWord(tail);
+  const norm = normalizeWord(raw);
+  return /^\p{Ll}/u.test(raw) ? italianLexicalWord(norm) : norm;
 }
 
 /**
@@ -57,11 +69,16 @@ export function echoes(
     while (seg < sortedBreaks.length && sortedBreaks[seg] <= t.from) seg++;
     if (t.text.length < MIN_ECHO_TOKEN || !HAS_LETTER.test(t.text)) continue;
     const norm = normalizeWord(t.text);
-    if (isStopWord(norm, lang) || (lang === "it" && isStopWord(italianLexicalWord(norm), lang)) || ignore.has(norm) || names.has(norm)) continue;
-    if (seenNames.has(norm) && /^\p{Lu}/u.test(t.text)) continue;
-    const key = stem(t.text, lang, "word");
+    const lex = lang === "it" ? italianLexical(t.text) : norm;
+    const elided = lex !== norm;
+    if (isStopWord(norm, lang) || (lang === "it" && isStopWord(lex, lang)) ||
+      ignore.has(norm) || (elided && ignore.has(lex)) ||
+      names.has(norm) || (elided && names.has(lex))) continue;
+    if ((seenNames.has(norm) || (elided && seenNames.has(lex))) &&
+      (/^\p{Lu}/u.test(t.text) || elided)) continue;
+    const key = stem(elided ? lex : t.text, lang, "word");
     if (key.length < MIN_ECHO_STEM || ignore.has(key)) continue;
-    if (names.has(stem(t.text, lang, "name"))) continue;
+    if (names.has(stem(elided ? lex : t.text, lang, "name"))) continue;
     const prev = last.get(key);
     if (prev && prev.seg === seg && i - prev.i <= o.echoWindow) {
       const p = toks[prev.i];
@@ -140,6 +157,20 @@ function isCapitalized(s: string): boolean {
   return c !== c.toLowerCase() && c === c.toUpperCase();
 }
 
+const FINAL_VOWEL = /[aeiouàèéìòóù]/;
+
+/**
+ * Italian names ending in different vowels are different names, not typos:
+ * Mario/Maria, Luca/Luce. The name profile already keeps their endings apart;
+ * this guard keeps the fuzzy rule from undoing that (Italian only).
+ */
+function finalVowelOnly(a: string, b: string): boolean {
+  if (a.length !== b.length || a.length < 2) return false;
+  const x = a[a.length - 1];
+  const y = b[b.length - 1];
+  return a.slice(0, -1) === b.slice(0, -1) && FINAL_VOWEL.test(x) && FINAL_VOWEL.test(y) && x !== y;
+}
+
 /**
  * Capitalized words that look like a listed name misspelled. The listed names come
  * from `o.lists.names`; the rule never reads the list note. Without a language the
@@ -164,14 +195,19 @@ export function nameVariants(toks: readonly Token[], sentStarts: ReadonlySet<num
   for (const t of toks) {
     if (!HAS_LETTER.test(t.text) || !isCapitalized(t.text)) continue;
     const norm = normalizeWord(t.text);
+    const probe = lang === "it" ? italianLexical(t.text) : norm;
+    const elided = probe !== norm;
     let flag = verdict.get(norm);
     if (flag === undefined) {
       flag = false;
       if (
-        !nameSet.has(norm) && !ignore.has(norm) && !(lang && isStopWord(norm, lang)) &&
-        !nameKeys.has(key(t.text)) && !lowered.has(norm)
+        !nameSet.has(norm) && !(elided && nameSet.has(probe)) &&
+        !ignore.has(norm) && !(elided && ignore.has(probe)) &&
+        !(lang && (isStopWord(norm, lang) || (lang === "it" && isStopWord(probe, lang)))) &&
+        !nameKeys.has(key(t.text)) && !(elided && nameKeys.has(key(probe))) &&
+        !lowered.has(norm) && !(elided && lowered.has(probe))
       ) {
-        flag = names.some((n) => closeToName(norm, n));
+        flag = names.some((n) => !(lang === "it" && finalVowelOnly(probe, n)) && closeToName(probe, n));
       }
       verdict.set(norm, flag);
     }

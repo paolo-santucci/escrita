@@ -11,7 +11,7 @@ export interface Sentence { from: number; to: number }
 
 /** Lowercase, with the trailing dot, compared against the word before a single ".". */
 export const ABBREVIATIONS: Record<StemLang, ReadonlySet<string>> = {
-  it: new Set(["sig.", "sig.ra.", "sig.na.", "dott.", "dott.ssa.", "dr.", "prof.", "prof.ssa.", "avv.", "ing.", "arch.", "rag.", "geom.", "ecc.", "es.", "p.es.", "pag.", "pagg.", "cap.", "vol.", "art.", "n.", "tel.", "fig.", "s.", "ss.", "on.", "gen.", "col.", "cav.", "p.", "pp."]),
+  it: new Set(["sig.", "sig.ra.", "sig.na.", "dott.", "dott.ssa.", "dr.", "prof.", "prof.ssa.", "avv.", "ing.", "arch.", "rag.", "geom.", "ecc.", "es.", "p.es.", "cfr.", "pag.", "pagg.", "cap.", "vol.", "art.", "n.", "tel.", "cell.", "fax.", "fig.", "tab.", "lett.", "cit.", "ibid.", "s.", "ss.", "sez.", "sezz.", "sec.", "secc.", "on.", "gen.", "feb.", "mar.", "apr.", "mag.", "giu.", "lug.", "ago.", "set.", "ott.", "nov.", "dic.", "col.", "cav.", "magg.", "ten.", "serg.", "app.", "amm.", "ist.", "dir.", "coord.", "not.", "comm.", "sen.", "min.", "max.", "p.", "pp."]),
   pt: new Set([
     "sr.", "sra.", "srta.", "srs.", "sras.", "dr.", "dra.", "drs.", "prof.", "profa.", "profs.",
     "d.", "sto.", "sta.", "av.", "pág.", "págs.", "p.", "pp.", "vol.", "vols.", "cap.", "caps.",
