@@ -165,7 +165,7 @@ export function dayMonthText(date: Date, locale: string): string {
   }
 }
 
-/** "3 Oct, 14:32" (en) or "3 out, 14:32" (pt-BR): the time is built by hand, always 24-hour. */
+/** "3 Oct, 14:32" (en) or "3 out, 14:32" (pt-BR, it): the time is built by hand, always 24-hour. */
 export function whenText(iso: string, locale: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
