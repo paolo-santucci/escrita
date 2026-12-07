@@ -17,6 +17,7 @@
   <a href="#install">Install</a> ·
   <a href="docs/guide/en/getting-started.md">Getting started</a> ·
   <a href="docs/guide/pt-BR/getting-started.md">Comece aqui (português)</a> ·
+  <a href="docs/guide/it/getting-started.md">Primi passi (italiano)</a> ·
   <a href="#what-escrita-does">Features</a> ·
   <a href="#changelog">Changelog</a>
 </p>
@@ -41,7 +42,7 @@ It needs Obsidian **1.13 or later**. It works on desktop and on phones.
 2. The setup shows everything before it creates anything. Pick a starting point (Essentials, Writer or Everything), a layout, and the folders and examples you want.
 3. Open the example short story or book, or run **New work…** (a short story or a book, from a title), and write. Escrita sets no hotkeys; bind the commands you use in Settings → Hotkeys.
 
-Step by step: [Getting started](docs/guide/en/getting-started.md) ([Português](docs/guide/pt-BR/getting-started.md)).
+Step by step: [Getting started](docs/guide/en/getting-started.md) ([Português](docs/guide/pt-BR/getting-started.md) · [Italiano](docs/guide/it/getting-started.md)).
 
 ![The setup: pick what you write and a starting point, review every note, folder and setting it will create, then create them. It ends on the home note.](docs/images/set-up-a-vault.gif)
 
@@ -57,11 +58,11 @@ Each part is a switch on the Features page, so you can turn off what you don't u
 
 **Tracking.** Works move through five stages (idea, draft, revision, ready, published), mapped to your own status words. The home note shows what to write today and opens each work where you left off. Writing mode strips the screen down to the note, and on a computer it keeps the line you are typing two thirds of the way down while the note scrolls (the **Typewriter scroll in writing mode** setting: tracked notes, every note or off). A snapshot is taken at each stage change. Guide: [English](docs/guide/en/tracking.md) · [Português](docs/guide/pt-BR/tracking.md).
 
-**Revision.** The revision lens underlines what is worth rereading (echoes, adverbs, gerunds, crutch words, name variants, long sentences) and never changes your text. Its Rhythm section draws one bar per sentence of a paragraph, so a run of sentences of the same length shows. Snapshots keep named and automatic copies of a note that you can compare word by word and restore. Darlings keep the passages you cut, restorable to where they came from. Guide: [English](docs/guide/en/revision.md) · [Português](docs/guide/pt-BR/revision.md).
+**Revision.** The revision lens underlines what is worth rereading (echoes, adverbs, gerunds, crutch words, name variants, long sentences) and never changes your text. Its Rhythm section draws one bar per sentence of a paragraph, so a run of sentences of the same length shows. Snapshots keep named and automatic copies of a note that you can compare word by word and restore. Darlings keep the passages you cut, restorable to where they came from. Guide: [English](docs/guide/en/revision.md) · [Português](docs/guide/pt-BR/revision.md) · [Italiano](docs/guide/it/revision.md).
 
 ![Revising a chapter: the revision lens underlines echoes and a misspelled name, a paragraph goes to the darlings, and the chapter is compared word by word with its first draft.](docs/images/revision-lens.gif)
 
-**Publishing.** The publish check looks for open comments, placeholders and unwritten beats before you mark a note published. Export writes Markdown, DOCX or EPUB (Shunn and pt-BR templates), for a note, a book or a collection of short stories. A screenplay, a note written in Fountain, exports as a PDF (US Letter or A4) or as a Fountain file. Submissions record where a work was sent and what came back. Guide: [English](docs/guide/en/publishing.md) · [Português](docs/guide/pt-BR/publishing.md). Screenplays: [English](docs/guide/en/screenplays.md) · [Português](docs/guide/pt-BR/screenplays.md).
+**Publishing.** The publish check looks for open comments, placeholders and unwritten beats before you mark a note published. Export writes Markdown, DOCX or EPUB (Shunn, pt-BR and Italian templates), for a note, a book or a collection of short stories. A screenplay, a note written in Fountain, exports as a PDF (US Letter or A4) or as a Fountain file. Submissions record where a work was sent and what came back. Guide: [English](docs/guide/en/publishing.md) · [Português](docs/guide/pt-BR/publishing.md). Screenplays: [English](docs/guide/en/screenplays.md) · [Português](docs/guide/pt-BR/screenplays.md).
 
 ![Publishing a chapter: "Publish next chapter" stops on a placeholder, the line is written and the chapter published, then the book is exported as an EPUB with a preview.](docs/images/publish-and-export.gif)
 
