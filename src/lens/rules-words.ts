@@ -9,6 +9,7 @@
 import { findPhrase, tokens, type Token } from "../core/tokens";
 import { normalizeWord } from "../core/stem";
 import { splitClitic } from "../core/stem/pt";
+import { italianLexicalWord, italianGerundBase } from "../core/stem/it";
 import type { Sentence } from "../core/sentences";
 import type { Lexicon, Match, RuleOptions } from "./types";
 
@@ -94,8 +95,8 @@ export function adverbs(toks: readonly Token[], sents: readonly Sentence[], o: R
     const t = toks[i];
     const norm = normalizeWord(t.text);
     let hit = false;
-    if (o.lang === "pt-BR") {
-      const base = splitClitic(norm).base;
+    if (o.lang === "pt-BR" || o.lang === "it") {
+      const base = o.lang === "it" ? italianLexicalWord(norm) : splitClitic(norm).base;
       hit =
         base.endsWith("mente") &&
         [...base.slice(0, -5)].length >= ADVERB_MENTE_MIN &&
@@ -139,8 +140,8 @@ export function gerunds(toks: readonly Token[], sents: readonly Sentence[], o: R
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
     const norm = normalizeWord(t.text);
-    const base = splitClitic(norm).base;
-    if (!GERUND_SUFFIX.test(base) || [...base].length <= 4) continue;
+    const base = o.lang === "it" ? italianGerundBase(norm) : splitClitic(norm).base;
+    if (!(o.lang === "it" ? /(?:ando|endo)$/.test(base) : GERUND_SUFFIX.test(base)) || [...base].length <= 4) continue;
     if (exceptions.has(base) || ignore.has(base) || ignore.has(norm)) continue;
     if (names.has(norm) || names.has(base)) continue;
     if (isMidSentenceCapital(t, lay.first[i])) continue;
@@ -151,7 +152,7 @@ export function gerunds(toks: readonly Token[], sents: readonly Sentence[], o: R
 
   // gerundismo: ir + estar + gerund, one sentence, at most one word between the parts
   for (let i = 0; i < toks.length; i++) {
-    if (!ir.has(normalizeWord(toks[i].text))) continue;
+    if (o.lang !== "pt-BR" || !ir.has(normalizeWord(toks[i].text))) continue;
     let found = -1;
     for (let a = 0; a <= GAP && found < 0; a++) {
       const e = i + 1 + a;

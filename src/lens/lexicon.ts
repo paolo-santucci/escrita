@@ -67,6 +67,11 @@ const build = (l: Lexicon): Lexicon => ({
 });
 
 export const LEXICON: Record<LensLang, Lexicon> = {
+  it: build({
+    adverbExceptions: words("mente demente clemente veemente semente fermente"),
+    gerundExceptions: words("quando comando bando rimando domando mando secondo mondo fondo profondo sfondo tondo rotondo stupendo tremendo orrendo orlando armando fernando rolando infando nefando memorandum"),
+    irForms: [], estarForms: [], startedForms: [],
+  }),
   "pt-BR": build({
     adverbExceptions: PT_ADVERB_EXCEPTIONS,
     gerundExceptions: PT_GERUND_EXCEPTIONS,

@@ -9,6 +9,7 @@ export type ListName = keyof Lists;
 export type AddResult = { text: string } | { already: true } | { unreadable: true };
 
 const HEADING_WORDS: Record<LensLang, Record<ListName, string>> = {
+  it: { crutch: "Parole ricorrenti", names: "Nomi", ignore: "Ignora" },
   "pt-BR": { crutch: "Vícios", names: "Nomes", ignore: "Ignorar" },
   en: { crutch: "Crutch words", names: "Names", ignore: "Ignore" },
 };

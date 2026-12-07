@@ -262,7 +262,7 @@ export const SETTINGS_SCHEMA = {
   spellcheckOnDemand: { default: false, kind: bool, readBy: SWITCH },
 
   // Revision lens
-  lensLanguage: { default: "auto", kind: enumOf<"auto" | "pt-BR" | "en">(["auto", "pt-BR", "en"]), readBy: ALWAYS },
+  lensLanguage: { default: "auto", kind: enumOf<"auto" | "pt-BR" | "en" | "it">(["auto", "pt-BR", "en", "it"]), readBy: ALWAYS },
   lensListsNote: { default: "", kind: custom<string>((v, f) => (typeof v === "string" ? listsPath(v) : f)), readBy: ["lens"] },
   lensEchoWindow: { default: 40, kind: int(10, 200), readBy: ["lens"] },
   lensLongSentence: { default: 45, kind: int(15, 200), readBy: ["lens"] },
