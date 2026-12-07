@@ -25,7 +25,7 @@ export const appearsStrings: Strings = {
     "universe.appears.form.screenplay": "roteiro",
   },
   it: {
-    "universe.appears.more": "altre {n}",
+    "universe.appears.more": "+{n}",
     "universe.appears.form.shortStory": "racconto",
     "universe.appears.form.essay": "saggio",
     "universe.appears.form.novella": "romanzo breve",

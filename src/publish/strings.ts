@@ -133,7 +133,7 @@ export const publishStrings: Strings = {
     "publish.check.unwrittenBeats.bad": "Appunti di scena non sviluppati: {n}",
     "publish.check.unwrittenBeats.ok": "Nessun appunto di scena da sviluppare",
     "publish.check.emptyBody.bad": "La nota non contiene testo",
-    "publish.check.emptyBody.ok": "La nota contiene testo ({n} parole)",
+    "publish.check.emptyBody.ok": "La nota contiene testo (conteggio: {n})",
     "publish.check.recommended.bad": "Proprietà mancanti: {names}",
     "publish.check.recommended.ok": "Le proprietà consigliate sono compilate",
     "publish.check.overLimit.bad": "Limite superato: {count} di {limit} ({over} in eccesso)",

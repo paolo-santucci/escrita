@@ -399,7 +399,7 @@ export const setupStrings: Strings = {
     "setup.done.ok": "Fatto. Ho creato {items} e modificato {settings}.",
     "setup.done.home": " La nota iniziale è aperta.",
     "setup.done.partial": "Ho creato {made} di {total} elementi. Impossibile creare {path}: {error}.",
-    "setup.done.more": " Altri {n} non riusciti.",
+    "setup.done.more": " Elementi non riusciti: {n} in più.",
     "setup.done.settingsSkipped": " Le impostazioni non sono state modificate.",
     "setup.done.layoutFailed": " Impossibile disporre lo schermo: {error}.",
     "setup.done.saveFailed": " Impossibile salvare le impostazioni: {error}.",

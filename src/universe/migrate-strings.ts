@@ -67,7 +67,7 @@ export const universeMigrateStrings: Strings = {
     "universe.migrate.groupCount": "{moved} di {total}",
     "universe.migrate.clash": "esiste già in {folder} · resta dov'è",
     "universe.migrate.addedType": "+ {prop}: {value}",
-    "universe.migrate.more": "+ altre {n}",
+    "universe.migrate.more": "+{n}",
     "universe.migrate.addType.one": "Aggiungi {prop} dove manca, dalla cartella di origine ({n} nota)",
     "universe.migrate.addType.other": "Aggiungi {prop} dove manca, dalla cartella di origine ({n} note)",
     "universe.migrate.addUniverse": "Aggiungi {prop}: «{link}» alla nota del libro (ancora priva della proprietà)",

@@ -191,7 +191,7 @@ const EXACT_IT: readonly [string, string, string][] = [
   ["universeView", "universe.view.tab.entries", "Schede"],
   ["universeCreate", "universe.create.title", "Nuova scheda"],
   ["universeMigrate", "universe.migrate.progressTitle", "Spostamento delle schede di {book}"],
-  ["universeAppears", "universe.appears.more", "altre {n}"],
+  ["universeAppears", "universe.appears.more", "+{n}"],
   ["setup", "setup.title", "Configura un vault di scrittura"],
   ["setup", "setup.setting.stages", "Stati"],
   ["setupLayout", "setup.layout.panelsFailed", "Non è stato possibile aprire alcuni pannelli. Puoi aprirli dalla tavolozza dei comandi."],

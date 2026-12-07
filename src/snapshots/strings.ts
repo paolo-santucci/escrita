@@ -201,7 +201,7 @@ export const snapshotsStrings: Strings = {
     "snapshots.compare.degraded": "Testo lungo: alcune modifiche vengono mostrate come paragrafi interi.",
     "snapshots.compare.frontmatter": "Proprietà modificate",
     "snapshots.compare.useOld": "Usa la versione precedente",
-    "snapshots.compare.unchanged": "{n} paragrafi invariati",
+    "snapshots.compare.unchanged": "Paragrafi invariati: {n}",
     "snapshots.compare.moved": "Spostato",
   },
 };
