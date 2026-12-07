@@ -15,7 +15,11 @@ La lente evidenzia passaggi da rileggere, senza riscrivere il manoscritto. Non �
 | Frasi lunghe | oltre la soglia configurata |
 | Nomi senza scheda | regola opzionale collegata all'universo narrativo |
 
-La morfologia è euristica: omonimi e forme irregolari possono produrre falsi positivi o negativi. I gerundi non sono errori in sé. Le liste permettono di escludere parole legittime.
+La morfologia è euristica: omonimi e forme irregolari possono produrre falsi positivi o negativi. I gerundi non sono errori in sé. Le liste permettono di escludere parole legittime. La regola dei gerundi è prudente: non segnala `vendo`, `prendo`, `blando`, `educando`, `crescendo` o i termini musicali usati come nomi; segnala invece `morendo` e `stringendo`, che sono spesso veri gerundi.
+
+## Dialoghi
+
+La percentuale dei dialoghi usa la stessa impostazione delle virgolette della tipografia. Se scrivi con i caporali, imposta **Virgolette** su «» in Impostazioni › Escrita › Editor; con il trattino lungo a inizio riga non serve. La lente non modifica mai il testo.
 
 ## Liste personalizzate
 

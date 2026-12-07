@@ -15,3 +15,15 @@ Italian UI with no unexpected English fallbacks; Italian Lens rules work on a na
 
 ## Design decisions
 Use existing dispatch tables rather than a broad refactor unless necessary. Italian morphological analysis is heuristic, not a grammar checker or full lemmatizer. Treat name matching conservatively. All new code and documentation for developers in English; user-facing texts in Italian.
+
+The second review (2026-12-07) kept precision over recall for the Italian gerund rule: the
+first person present of `-ere` verbs (`vendo`, `prendo`), nouns and adjectives in
+`-ando`/`-endo` (`blando`, `educando`) and music terms used as nouns (`crescendo`,
+`glissando`) are exceptions; `morendo` and `stringendo` stay flagged because their gerund
+reading is common. Italian number formatting asks for grouping explicitly, because CLDR
+leaves four-digit numbers ungrouped but Italian prose writes `9.000`. The word stemmer is
+the published Snowball algorithm (BSD-3-Clause, notice in `THIRD_PARTY_NOTICES.md`); the
+name profile remains Escrita's own. The Italian user guide covers getting started and the
+revision lens; the extended guide pages remain in English and Brazilian Portuguese.
+
+Linguistic measurements, corpus provenance and limitations are in `docs/ITALIAN-NLP-AUDIT.md`; the metrics are reproducible with `node scripts/evaluate-italian.mjs [corpus-directory]`.

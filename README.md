@@ -48,7 +48,7 @@ Step by step: [Getting started](docs/guide/en/getting-started.md) ([Português](
 
 ## What Escrita does
 
-Each part is a switch on the Features page, so you can turn off what you don't use. Every command and setting is described in the guide for its group. The guides are in English and in Brazilian Portuguese.
+Each part is a switch on the Features page, so you can turn off what you don't use. Every command and setting is described in the guide for its group. The guides are in English, Brazilian Portuguese and (for the introduction and revision) Italian.
 
 **Features and settings.** The Features page turns each part on or off. It has three starting points (Essentials, Writer, Everything), and a fresh install takes its defaults (status words, folder names) from Obsidian's language. A feature that is off isn't loaded, and its data stays. Guide: [English](docs/guide/en/features-and-settings.md) · [Português](docs/guide/pt-BR/features-and-settings.md).
 
@@ -82,8 +82,13 @@ Escrita follows Obsidian's language setting. It ships in:
 
 - English
 - Português (Brasil)
+- Italiano
 
-To add a language, add a key for it (for example `es` or `fr`) with translated strings to `src/strings.ts` and to each `src/*/strings.ts`. English is the source of truth. Missing strings fall back to English. Pull requests are welcome.
+The interface, the setup defaults and the user guide follow the language. The revision
+lens also works in Italian (Snowball stemming, Italian adverbs and gerunds, Gulpease).
+To add a language, add a key for it (for example `es` or `fr`) with translated strings
+to `src/strings.ts` and to each `src/*/strings.ts`. English is the source of truth.
+Missing strings fall back to English. Pull requests are welcome.
 
 ## Development
 
