@@ -353,7 +353,7 @@ export const lensStrings: Strings = {
     "lens.newName.needsUniverse": "Richiede l'universo attivo.",
     "lens.newName.openFeatures": "Apri Funzionalità",
     "lens.newName.next.label": "Vai alla prossima occorrenza di {name}",
-    "lens.notice.notName": "«{word}» è stato aggiunto a Non sono nomi e non verrà più segnalato.",
+    "lens.notice.notName": "«{word}» ora è in Non sono nomi e non verrà più segnalato.",
     "lens.notice.notNameAlready": "«{word}» è già in Non sono nomi.",
     "settings.lens.rule.newName.desc": "Nomi con iniziale maiuscola che ricorrono e non hanno una scheda nell'universo. Disattivato per impostazione predefinita; richiede una modalità dell'universo.",
     "settings.lens.notNames": "Non sono nomi",

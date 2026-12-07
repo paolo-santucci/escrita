@@ -214,7 +214,7 @@ export function titlePageOf(doc: ExportDoc, preset: Pick<Preset, "countLabel" | 
   return {
     contact: [doc.author.name.trim(), ...doc.author.contact.map((c) => c.trim())].filter((c) => c !== ""),
     count: doc.count.amount > 0
-      ? fillTemplate(preset.countLabel[doc.count.unit], { n: new Intl.NumberFormat(preset.language).format(aboutCount(doc.count.amount)) })
+      ? fillTemplate(preset.countLabel[doc.count.unit], { n: new Intl.NumberFormat(preset.language, { useGrouping: true }).format(aboutCount(doc.count.amount)) })
       : "",
     byline: bylineOf(doc.author.name, preset.byline),
   };

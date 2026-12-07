@@ -36,9 +36,9 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return s.replace(/\{(\w+)\}/g, (_, k: string) => (k in vars ? String(vars[k]) : `{${k}}`));
 }
 
-/** Locale-aware number: 18420 → "18,420" / "18.420". */
+/** Locale-aware number: 18420 → "18,420" / "18.420". Four-digit numbers are grouped too (Italian's CLDR default would print 9000). */
 export function fmt(n: number): string {
-  return Math.round(n).toLocaleString(lang());
+  return Math.round(n).toLocaleString(lang(), { useGrouping: true });
 }
 
 /** plural("goals.days", 1) → t("goals.days.one", { n: "1" }); anything else → ".other" (right for en and pt-BR, including 0). */

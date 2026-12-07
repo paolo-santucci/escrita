@@ -1,4 +1,4 @@
-// The two manuscript presets of 0.8 (N 7, stage 2). Plain data, no logic: the writers
+// The manuscript presets (0.8; Italian in 1.3.x). Plain data, no logic: the writers
 // read them and nothing else about layout. Pure, no Obsidian imports. In core so the
 // outline's reader takes its default chapter heading from here (it never imports export).
 import type { Preset } from "./export-pipeline";
@@ -74,7 +74,7 @@ export function presetById(id: string): Preset {
   return PRESETS.find((p) => p.id === id) ?? PRESETS[0];
 }
 
-/** The preset a language starts with: pt-BR for Obsidian in Portuguese (Brazil), else Shunn. */
+/** The preset a language starts with: Italian for it*, pt-BR for Obsidian in Portuguese (Brazil), else Shunn. */
 export function presetForLanguage(language: string): Preset {
   return /^it(?:[-_]|$)/i.test(language) ? ITALIAN : language === "pt-BR" ? PTBR : SHUNN;
 }
