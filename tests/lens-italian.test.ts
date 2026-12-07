@@ -108,6 +108,9 @@ describe("Italian audit regressions", () => {
     const named = { ...options, lists: parseLists("## Nomi\nMario\nAndrea") };
     const r = analyze(segment("Mario rise. Maria pianse. L'Andrea arrivò."), named);
     expect(r.matches.filter((m) => m.rule === "name")).toEqual([]);
+    // No list and no mid-sentence capital: Mario/Maria are still not an echo.
+    const empty = { ...options, lists: parseLists("") };
+    expect(analyze(segment("Mario rise. Maria pianse."), empty).matches.filter((m) => m.rule === "echo")).toEqual([]);
   });
 
   it("reads d'Andrea and L'Andrea as name runs but keeps D'Angelo literal", () => {

@@ -82,6 +82,11 @@ export function echoes(
     const prev = last.get(key);
     if (prev && prev.seg === seg && i - prev.i <= o.echoWindow) {
       const p = toks[prev.i];
+      // Mario/Maria, Luca/Luce: two capitalized names that differ only in the final
+      // vowel are different people. Keep the earlier occurrence in `last`, so a real
+      // repetition of the same name can still be flagged afterwards.
+      if (lang === "it" && /^\p{Lu}/u.test(t.text) && /^\p{Lu}/u.test(p.text) &&
+        finalVowelOnly(norm, normalizeWord(p.text))) continue;
       out.push({
         rule: "echo", kind: "base", from: t.from, to: t.to, text: t.text,
         related: { from: p.from, to: p.to },
