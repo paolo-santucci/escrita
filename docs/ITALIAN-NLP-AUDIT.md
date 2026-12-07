@@ -108,7 +108,11 @@ statement: type-unweighted, adversarial, and not representative of prose prevale
   already counts as the leading stop word, so a sentence-initial `L'Andrea` is not
   silently skipped. Inside a run the written token is kept, so `Gabriele d'Annunzio`
   stays one run instead of splitting at the apostrophe. `D'Angelo` stays a whole
-  literal run.
+  literal run. The later review found two more cases: capital `Dell'Olio`/`Dall'Acqua`
+  are surnames too, so only lowercase `dell'`/`dall'` yield a lexical tail; and `dello`
+  is a name joiner (`Palazzo dello Sport`). `NameRun.written` now carries the written
+  slice, so the new-name rule can check a registered `L'Aquila`/`Dell'Olio` against
+  `Aquila`/`Olio`.
 - `src/core/names.ts`: the shared matcher keeps the written token as the primary unit and
   adds the elided tail as a lexical alternate. An exact registered `L'Aquila`,
   `Dell'Olio` or `Gabriele d'Annunzio` still matches exactly and wins over the
@@ -155,7 +159,12 @@ statement: type-unweighted, adversarial, and not representative of prose prevale
   `sola`/`soli`, `propria`/`propri`/`proprie`, `stessi`/`stesse`, `ciascuna`, `nessuna`,
   the `dare` forms, `ovvero`, `ossia`, `bensì`, `anziché` and `costoro` were still
   echoed. They are now stop words. `sole` stays content (the noun), so a repeated `sole`
-  is still an echo; `soli` is the adjective/pronoun and is suppressed.
+  is still an echo; `soli` is the adjective/pronoun and is suppressed. The last pass
+  also added `è`, `fa`, `sa`, `so`, `dà`, `do` and `ce`, because a sentence-initial
+  `È Maria a parlare.` lost the name run: the run rule only drops a leading stop word.
+- `src/core/name-titles.ts`: dotted Italian titles tokenize as `Dott` + `ssa` and
+  `Sig` + `ra`/`na`; the fragments `ssa`, `ra`, `na` are now title words, so a
+  `Dott.ssa Maria` entry derives `Maria`, not `ssa`.
 - `src/core/sentences.ts`: the Italian abbreviation list now covers `cfr.`, `p.es.`,
   `tab.`, `lett.`, `cit.`, `ibid.`, `sez.`/`sezz.`, `sec.`/`secc.`, `min.`, `max.`,
   `cell.`, `fax.`, military and editorial titles, and the month abbreviations
