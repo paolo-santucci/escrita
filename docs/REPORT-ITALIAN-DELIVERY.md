@@ -1,8 +1,10 @@
 # Italian localization and Revision Lens: delivery report
 
 Date: 2026-12-07. Branch: `feature/italian-localization`. Base: `main` at
-`89e6dd0d9eedb05d36271d2fb69b0995a5690e91`. No merge, no release, no change to
-`main`, and no write into the production vault or the author's manuscripts.
+`c6afef4891ae1079c8db5abbc1273de1e3f7b402` (the merge base; the branch is 26 commits
+ahead). The reference commit named in the brief, `89e6dd0`, is the last commit of the
+previous implementation pass on this branch, not a `main` commit. No merge, no release,
+no change to `main`, and no write into the production vault or the author's manuscripts.
 
 The linguistic evidence, corpus provenance and limits are in
 [`ITALIAN-NLP-AUDIT.md`](ITALIAN-NLP-AUDIT.md). The by-hand acceptance checklist is
@@ -23,7 +25,7 @@ No check below is simulated or inferred.
 | timing project | 10 passed, 1 skipped | same |
 | `npm run build` | passed | passed |
 | `npm run test:bundle` | 4/4 | 4/4 |
-| `node scripts/evaluate-italian.mjs` | 37,426/37,426 exact Snowball agreement; pinned expectations ok | same |
+| `node scripts/evaluate-italian.mjs /tmp/opencode/escrita-italian-oracle` | 37,426/37,426 exact Snowball agreement; pinned expectations ok | same |
 
 The full suite includes the earlier English and Brazilian Portuguese tests. No test was
 removed, disabled or weakened. The Node 20 run used `npx node@20` to execute the project's
@@ -111,9 +113,19 @@ This review found and fixed the following.
 ## 3. Installable package
 
 - Path: `dist/escrita-1.3.1-italian.zip` (not committed; `dist/` is ignored).
-- Contents: `main.js`, `manifest.json`, `styles.css`; no `data.json`.
-- SHA-256 of the ZIP: `f50470df4fd5f85dc8814f08a4fb73b576edfd5ebd65c886933688df924ca618`.
+- Contents: `main.js`, `manifest.json`, `styles.css`; no `data.json`. Verified with
+  `unzip -l` and by comparing the archived `main.js` SHA-256 with the built one.
+- Size: 1,843,779 bytes (the three files, STORE method, deterministic timestamps).
+- SHA-256 of the ZIP: `a5931ff68886b1eb38368ae3fca5e93a7a2dba796ca3e1354be4d6f1df0c3f40`.
 - Built from `manifest.json` version `1.3.1`, `minAppVersion` `1.13.0`.
+- Reproducible: `npm run build && npm run package -- italian`. `scripts/package.mjs`
+  refuses missing inputs, a manifest/package/versions mismatch, or a `main.js` older
+  than `src/`; it writes exactly the three files with fixed entry order and timestamps
+  and prints the SHA-256. Run `npm run package` without the label for a generic name.
+
+The manifest version is still **1.3.1**, the same as the shipped release. This branch was
+deliberately not versioned or released: a version bump (`npm version …`) and the ROADMAP
+and changelog entry are release-time work, not part of the manual acceptance package.
 
 Manual install: copy the three files into `<test vault>/.obsidian/plugins/escrita/`,
 reload Obsidian, enable Escrita, and keep the vault's existing `data.json`. Do not copy

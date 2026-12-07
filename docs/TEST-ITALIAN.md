@@ -13,9 +13,10 @@ npm run typecheck
 npm test
 npm run build
 npm run test:bundle
+npm run package -- italian
 ```
 
-Copiare `main.js`, `manifest.json` e `styles.css` nella cartella `.obsidian/plugins/escrita/` del vault di prova. Riavviare Obsidian o disattivare e riattivare il plugin. Non copiare né cancellare `data.json` del proprio vault. Il pacchetto pronto per il collaudo è anche in `dist/escrita-1.3.1-italian.zip` (stessi tre file, senza `data.json`).
+Copiare `main.js`, `manifest.json` e `styles.css` nella cartella `.obsidian/plugins/escrita/` del vault di prova. Riavviare Obsidian o disattivare e riattivare il plugin. Non copiare né cancellare `data.json` del proprio vault. Il pacchetto pronto per il collaudo è anche in `dist/escrita-1.3.1-italian.zip` (stessi tre file, senza `data.json`); `npm run package -- italian` lo ricrea in modo deterministico e stampa l'hash SHA-256.
 
 ## Checklist
 

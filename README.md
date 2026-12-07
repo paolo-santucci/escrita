@@ -97,6 +97,7 @@ npm install
 npm run dev      # bundle styles.css once, then rebuild main.js on every change
 npm run build    # type check, bundle styles.css and make a production main.js
 npm test         # unit tests
+npm run package  # dist/escrita-<version>.zip with main.js, manifest.json, styles.css
 ```
 
 To try your build, link or copy the repository folder into a test vault's `.obsidian/plugins/escrita/`.
