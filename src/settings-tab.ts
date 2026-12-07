@@ -364,7 +364,7 @@ export class EscritaSettingTab extends PluginSettingTab {
         dropdownRow(afterSave(() => this.refresh()), {   // the lens's rows are named for the language
           name: t("settings.language"),
           desc: t("settings.language.desc"),
-          options: [["auto", t("settings.language.auto")], ["pt-BR", t("settings.language.pt")], ["en", t("settings.language.en")], ["it", "Italiano"]],
+          options: [["auto", t("settings.language.auto")], ["pt-BR", t("settings.language.pt")], ["en", t("settings.language.en")], ["it", t("settings.language.it")]],
           get: () => s.lensLanguage,
           set: (v) => { s.lensLanguage = v; },
         }),

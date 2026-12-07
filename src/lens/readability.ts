@@ -4,6 +4,7 @@
 //   248.835 - 1.015 * ASL - 84.6 * ASW
 // en: Flesch reading ease:
 //   206.835 - 1.015 * ASL - 84.6 * ASW
+// it: Gulpease = 89 + (300 * sentences - 10 * letters) / words.
 // ASL is words per sentence, ASW is syllables per word.
 //
 // The shown score is clamped to 0-100; `raw` keeps the unclamped value. The band is a

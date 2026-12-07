@@ -1,6 +1,6 @@
 # Il faro
 
-Elena camminava lentamente verso il faro. Camminando sul sentiero, ascoltava il vento e osservava le onde, chiedendosi se la porta fosse ancora aperta. A un tratto, il rumore cessò.
+Elena camminava lentamente verso il faro. Camminando sul sentiero, ascoltava il vento e osservava le onde, leggendo i segnali del mare e chiedendosi se la porta fosse ancora aperta. A un tratto, il rumore cessò.
 
 «Non avere paura», disse Marco. «Il faro è vicino.»
 

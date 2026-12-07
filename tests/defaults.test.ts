@@ -19,7 +19,7 @@ describe("languageOf", () => {
 });
 
 describe("isDefaultsLanguage", () => {
-  it("knows the two sets only", () => {
+  it("knows the three supported sets only", () => {
     expect(DEFAULTS_LANGUAGES).toEqual(["en", "pt-BR", "it"]);
     expect(isDefaultsLanguage("en")).toBe(true);
     expect(isDefaultsLanguage("pt-BR")).toBe(true);

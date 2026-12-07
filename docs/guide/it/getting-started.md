@@ -8,7 +8,7 @@ Escrita è un plugin di Obsidian per organizzare e revisionare opere narrative. 
 2. Attiva Escrita nelle impostazioni dei plugin della comunità.
 3. Per un nuovo vault, avvia il comando di configurazione di un vault di scrittura e scegli Italiano. L'anteprima elenca le modifiche prima di applicarle.
 4. Per un vault esistente, mantieni i nomi delle proprietà, le cartelle e gli stati già configurati. Non è necessario rinominare nulla.
-5. Nelle impostazioni di Escrita, scegli Italiano per la lingua di scrittura oppure Automatico per seguire la lingua di Obsidian.
+5. Nelle impostazioni di Escrita, scegli Italiano per la lingua di scrittura oppure Automatica per seguire la lingua di Obsidian.
 
 Puoi creare un racconto, un romanzo o una sceneggiatura dalla tavolozza dei comandi; aprire la scaletta; impostare obiettivi e sprint; usare la lente di revisione. Le funzionalità sono attivabili individualmente.
 

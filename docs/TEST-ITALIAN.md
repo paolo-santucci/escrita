@@ -32,6 +32,10 @@ Copiare `main.js`, `manifest.json` e `styles.css` nella cartella `.obsidian/plug
 - [ ] Cambio di lingua di scrittura in inglese e portoghese senza alterare la nota.
 - [ ] Riapertura di Obsidian: impostazioni persistenti.
 
+## Stato delle verifiche prima della prova manuale
+
+Controllo statico: tutti i 22 dizionari hanno la parità delle chiavi e dei parametri. Smoke test di 23 casi sulle funzioni pure italiane (stemming, enclitici, sillabe, Gulpease e lingua), eseguite come JavaScript dopo rimozione delle sole annotazioni TypeScript: tutti riusciti. Non è un typecheck né una build completa. Il container non risolve GitHub via DNS e GitHub Actions non ha restituito esecuzioni per il fork; lint, typecheck, Vitest e build completa devono ancora essere eseguiti. Nessun artefatto compilato è disponibile.
+
 ## Limiti noti
 
 Lo stemming e la sillabazione italiani sono euristici, non un'analisi grammaticale completa. Testare la qualità delle segnalazioni su testi autentici. I valori Gulpease non misurano il valore letterario. Le guide estese inglesi e portoghesi restano disponibili; la guida italiana introduttiva e quella di revisione sono incluse nel branch.
