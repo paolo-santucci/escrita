@@ -243,9 +243,13 @@ describe("Italian audit regressions", () => {
     expect(crutches[0].from).toBe(fixture.indexOf("A un tratto"));
     expect(crutches[1].from).toBe(fixture.indexOf("A un tratto", crutches[0].to));
     expect(r.measures.readability?.band).toBe("easy");
+    expect(r.words).toBe(149);
+    expect(r.measures.sentences).toBe(15);
+    expect(r.measures.syllables).toBe(315);
+    expect(r.measures.readability?.raw).toBeCloseTo(70.74496644295303, 10);
     // The fixture uses Italian guillemets: with the guillemets quote style the
     // dialogue share counts the quoted turns, not zero.
-    expect(r.measures.speech).toBeGreaterThan(0);
+    expect(r.measures.speech).toBe(8);
   });
 
   it("reads un'Elena and all'Andrea as runs with the tail's offsets", () => {
