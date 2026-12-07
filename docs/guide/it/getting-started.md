@@ -15,9 +15,11 @@ Puoi creare un racconto, un romanzo o una sceneggiatura dalla tavolozza dei coma
 ## Guide
 
 - [Revisione e lente di revisione](revision.md)
-- [Funzionalità e impostazioni (inglese)](../en/features-and-settings.md)
-- [Scrittura (inglese)](../en/writing.md)
-- [Obiettivi e monitoraggio (inglese)](../en/tracking.md)
-- [Pubblicazione ed esportazione (inglese)](../en/publishing.md)
-- [Sceneggiature (inglese)](../en/screenplays.md)
-- [Universo narrativo (inglese)](../en/the-world.md)
+- [Funzionalità e impostazioni](features-and-settings.md)
+- [Scrittura](writing.md)
+- [Monitoraggio](tracking.md)
+- [Pubblicazione ed esportazione](publishing.md)
+- [Sceneggiature](screenplays.md)
+- [L'universo narrativo](the-world.md)
+
+Le guide inglesi e portoghesi restano disponibili in `docs/guide/en/` e `docs/guide/pt-BR/`.

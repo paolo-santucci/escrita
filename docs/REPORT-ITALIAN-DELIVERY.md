@@ -133,7 +133,7 @@ This review found and fixed the following.
 - `tests/fixtures/lens/italian-pairs.json` and `scripts/evaluate-italian.mjs`: reproducible
   offline evaluation with pinned corpus hashes.
 - `docs/ITALIAN-NLP-AUDIT.md`, `docs/TEST-ITALIAN.md`, `docs/PLAN-ITALIAN.md`,
-  `docs/ARCHITECTURE.md`, `CONTEXT.md`, `README.md` and the two Italian guide pages.
+  `docs/ARCHITECTURE.md`, `CONTEXT.md`, `README.md` and the eight Italian guide pages.
 
 ## 3. Installable package
 
@@ -181,10 +181,10 @@ the package over the production vault.
 6. **Grouped numbers are two tokens.** `9.000` counts as `9` + `000` for words and for
    Gulpease's denominator; letters are unaffected. Changing the shared word rule would
    change English and Portuguese counts, so it is documented.
-7. **Italian guide scope.** Getting started and the revision lens are in Italian. The
-   extended guide pages (writing, tracking, publishing, screenplays, the world, features
-   and settings) remain in English and Brazilian Portuguese. All in-app strings, the
-   setup, the defaults and the export preset are Italian.
+7. **Italian guide scope.** The Italian user guide now covers every page: getting started,
+   features and settings, writing, tracking, revision, publishing, screenplays and the
+   world. The English and Brazilian Portuguese guides remain available. All in-app
+   strings, the setup, the defaults and the export preset are Italian.
 8. **Manual Obsidian pass still required.** UI in a real vault, Markdown masks, navigation
    to marks, export files opened in Word/EPUB readers, persistence across restart and the
    mobile-safe checks need a human. The phone gate remains waived, as before.

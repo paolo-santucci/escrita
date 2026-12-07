@@ -24,7 +24,7 @@ next months are short fiction (contos, essays), so short-fiction features come f
 | How the code is organized, module specs, conventions | `docs/ARCHITECTURE.md` |
 | Code improvements to schedule | `docs/IMPROVEMENTS.md` |
 | User-facing features, settings, commands, changelog, release steps | `README.md` |
-| User guide, English, pt-BR and Italian (Italian: getting started and revision; extended pages in English and pt-BR) | `docs/guide/en/`, `docs/guide/pt-BR/` and `docs/guide/it/`; plan in `docs/ROADMAP.md`, "Documentation" |
+| User guide, English, pt-BR and Italian | `docs/guide/en/`, `docs/guide/pt-BR/` and `docs/guide/it/`; plan in `docs/ROADMAP.md`, "Documentation" |
 | Background research (local only, git-ignored) | `reports/Obsidian fiction writing gaps.md`, `research_notes/` |
 | Approved UI design (mockups) | design canvas https://claude.ai/artifact/DGww2xWiadXRuWqVv2jFv6 |
 
@@ -255,7 +255,7 @@ and what upkeep it asks of the writer.
   false`, "Appears in" (the names matcher, the mentions index), names in spellcheck and the
   lens, POV and status in the outline, per-chapter targets (U 1.1, U 1.2, U 1.4, N 1, N 2).
   Improvements: IMPROVEMENTS 6 and chapter rows (IMPROVEMENTS 7). First version with the
-  user guide in `docs/guide/` (English and pt-BR; The world, Features and settings, Writing).
+  user guide in `docs/guide/` (English, pt-BR and Italian; The world, Features and settings, Writing).
 - **0.8 (shipped), submitting work**: Markdown and DOCX export (Shunn and pt-BR presets) for a
   note and a book, submissions (N 7, SF 12). The companion-plugin guide (N 6) was dropped.
   Improvements: each module owns its settings section (IMPROVEMENTS 11, 20), the export

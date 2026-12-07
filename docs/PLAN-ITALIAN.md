@@ -23,7 +23,7 @@ first person present of `-ere` verbs (`vendo`, `prendo`), nouns and adjectives i
 reading is common. Italian number formatting asks for grouping explicitly, because CLDR
 leaves four-digit numbers ungrouped but Italian prose writes `9.000`. The word stemmer is
 the published Snowball algorithm (BSD-3-Clause, notice in `THIRD_PARTY_NOTICES.md`); the
-name profile remains Escrita's own. The Italian user guide covers getting started and the
-revision lens; the extended guide pages remain in English and Brazilian Portuguese.
+name profile remains Escrita's own. The Italian user guide covers every page; the English
+and Brazilian Portuguese guides remain available.
 
 Linguistic measurements, corpus provenance and limitations are in `docs/ITALIAN-NLP-AUDIT.md`; the metrics are reproducible with `node scripts/evaluate-italian.mjs [corpus-directory]`.

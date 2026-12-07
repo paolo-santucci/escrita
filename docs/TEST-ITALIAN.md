@@ -49,4 +49,4 @@ Limiti noti da verificare a mano: lo stemming è euristico; restano omografi (`p
 
 ## Limiti noti
 
-Lo stemming e la sillabazione italiani sono euristici, non un'analisi grammaticale completa. Testare la qualità delle segnalazioni su testi autentici. I valori Gulpease non misurano il valore letterario. Le guide estese inglesi e portoghesi restano disponibili; la guida italiana introduttiva e quella di revisione sono incluse nel branch.
+Lo stemming e la sillabazione italiani sono euristici, non un'analisi grammaticale completa. Testare la qualità delle segnalazioni su testi autentici. I valori Gulpease non misurano il valore letterario. Le guide estese inglesi e portoghesi restano disponibili; la guida italiana ora copre tutte le pagine: primi passi, funzionalità e impostazioni, scrittura, monitoraggio, revisione, pubblicazione, sceneggiature e universo narrativo.
