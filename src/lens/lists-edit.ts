@@ -137,8 +137,8 @@ function isUpperFirst(w: string): boolean {
 /** An Italian elided name (`d'Annunzio`, `L'Aquila`) counts as a name word for the menu. */
 function isNameWord(w: string): boolean {
   if (isUpperFirst(w)) return true;
-  const m = /^(\p{L}+)'(\p{Lu})/u.exec(w);
-  return !!m && ["d", "dell", "all", "nell", "sull", "un", "l"].includes(m[1].toLowerCase());
+  const m = /^(\p{L}+)['’](\p{Lu})/u.exec(w);
+  return !!m && ["d", "dell", "dall", "all", "nell", "sull", "gl", "quell", "quest", "tutt", "un", "l"].includes(m[1].toLowerCase());
 }
 
 /**

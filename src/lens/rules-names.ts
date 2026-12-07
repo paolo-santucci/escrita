@@ -49,6 +49,7 @@ export function newNames(
   const skip = new Set<string>();
   for (const w of o.lists.names) skip.add(foldName(w));
   for (const w of nn.notNames) skip.add(foldName(w));
+  const known = (s: string): boolean => nn.query.known(s);
   const counts = new Map<string, number>();
   for (const r of runs) counts.set(r.key, (counts.get(r.key) ?? 0) + 1);
   const verdict = new Map<string, boolean>();
@@ -56,7 +57,11 @@ export function newNames(
   for (const r of runs) {
     let ok = verdict.get(r.key);
     if (ok === undefined) {
-      ok = !skip.has(r.key) && !nn.query.known(r.text) &&
+      // A registered L'Aquila/Dell'Olio is known by its written form, while the run
+      // text is the elided tail (Aquila/Olio). Check both before offering a new entry.
+      const writtenDiffer = r.written !== r.text;
+      ok = !skip.has(r.key) && !skip.has(foldName(r.written)) &&
+        !known(r.text) && !(writtenDiffer && known(r.written)) &&
         ((counts.get(r.key) ?? 0) >= NEW_NAME_IN_NOTE || nn.query.works(r.text) >= NEW_NAME_IN_WORKS);
       verdict.set(r.key, ok);
     }

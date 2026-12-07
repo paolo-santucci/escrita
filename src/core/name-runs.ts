@@ -39,6 +39,8 @@ export interface NameRun {
   to: number;
   /** the run as written in the mask, words joined by one space: "Rio Pequeno" */
   text: string;
+  /** the document slice from the first written token to the last: "L'Aquila" while text is "Aquila" */
+  written: string;
   /** foldName(text): what counts, "Not names" and the known-name test compare */
   key: string;
 }
@@ -124,7 +126,7 @@ export function nameRuns(
     const words: string[] = [];
     for (let k = first; k <= last; k++) words.push(k === first ? leadText(units[k]) : units[k].text);
     const text = words.join(" ");
-    out.push({ from: leadFrom(units[first]), to: units[last].to, text, key: foldName(text) });
+    out.push({ from: leadFrom(units[first]), to: units[last].to, text, written: mask.slice(units[first].from, units[last].to), key: foldName(text) });
   }
   return out;
 }

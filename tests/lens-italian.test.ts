@@ -116,6 +116,9 @@ describe("Italian audit regressions", () => {
     // No list and no mid-sentence capital: Mario/Maria are still not an echo.
     const empty = { ...options, lists: parseLists("") };
     expect(analyze(segment("Mario rise. Maria pianse."), empty).matches.filter((m) => m.rule === "echo")).toEqual([]);
+    // A capital D' surname and the corresponding first name are not an echo either.
+    expect(analyze(segment("D'Andrea si voltò. Andrea tacque."), empty).matches.filter((m) => m.rule === "echo")).toEqual([]);
+    expect(analyze(segment("D'Angelo entrò. Angelo uscì."), empty).matches.filter((m) => m.rule === "echo")).toEqual([]);
   });
 
   it("reads d'Andrea and L'Andrea as name runs but keeps D'Angelo literal", () => {
@@ -218,6 +221,10 @@ describe("Italian audit regressions", () => {
       "Ciascuna donna seguiva ciascuna strada.",
       "Dare tutto. Dare nulla.",
       "Stessi gesti, stesse parole.",
+      "S'era alzato. S'era seduto.",
+      "M'era sembrato strano. T'era piaciuto. V'era un errore.",
+      "Adesso basta. Adesso andiamo.",
+      "Nemmeno lui. Nemmeno lei.",
     ]) {
       expect(run(s).matches.filter((m) => m.rule === "echo"), s).toEqual([]);
     }
@@ -241,7 +248,7 @@ describe("Italian audit regressions", () => {
       magia: 3, magie: 3, regia: 2, regie: 2, farmacia: 4, farmacie: 4,
       energia: 4, energie: 4, allegria: 4, allegrie: 4, nostalgia: 4, nostalgie: 4,
       storia: 2, varia: 2, spiaggia: 2, camicia: 3,
-      due: 2, bue: 2, mie: 2, zie: 2, sue: 2, tue: 2, rio: 2, pio: 2, poesie: 4,
+      due: 2, bue: 2, mie: 2, zie: 2, sue: 2, tue: 2, rio: 2, pio: 2, poesie: 4, più: 1, giù: 1,
       compagnia: 4, cortesia: 4, fantasia: 4, polizia: 4, armonia: 4, ironia: 4,
       teoria: 4, batteria: 4, gelosia: 4, follia: 3, pazzia: 3, malinconia: 5,
       biologia: 5, filosofia: 5, economia: 5, democrazia: 5, psicologia: 5,

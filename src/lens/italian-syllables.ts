@@ -15,6 +15,8 @@ const EXCEPTIONS: Readonly<Record<string, number>> = {
   // Very common words with a tonic weak vowel before a final vowel: du-e, bu-e,
   // mi-e, zi-e, su-e, tu-e, ri-o, pi-o, po-e-si-e. The scan merges the glide.
   bue: 2, due: 2, mie: 2, zie: 2, sue: 2, tue: 2, rio: 2, pio: 2, poesie: 4,
+  // One-syllable words whose final accented vowel must not add a syllable.
+  più: 1, giù: 1,
   // The -ia class with a tonic i before the final a (com-pa-gni-a, cor-te-si-a,
   // ar-mo-ni-a, i-ro-ni-a, te-o-ri-a), including the -logia/-grafia/-crazia words
   // that are undercounted by one.

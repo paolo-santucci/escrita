@@ -78,4 +78,16 @@ describe("lens names rule on the universe-names fixture", () => {
     expect(run("Vimos Quirino. " + "Ele viu Quirino. ".repeat(5)).length).toBe(5);
     expect(run("Vimos Quirino. " + "Ele viu Quirino. ".repeat(5), ["quirino"])).toEqual([]);
   });
+
+  it("does not offer a new entry for a registered elided name", () => {
+    const md = segment("L'Aquila è bella. ".repeat(5));
+    const mask = namesMask(md);
+    const known = (t: string) => foldName(t) === foldName("L'Aquila");
+    const r = newNames(tokens(mask), sentences(mask, md, "it"), mask, {
+      lang: "it",
+      lists: { crutch: [], names: [], ignore: [] },
+      newName: { notNames: [], query: { known, works: () => 0 } },
+    });
+    expect(r).toEqual([]);
+  });
 });

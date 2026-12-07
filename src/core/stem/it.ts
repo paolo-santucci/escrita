@@ -22,7 +22,7 @@ export function italianNameElisionTail(w: string): string | null {
   const s = w.replace(/’/g, "'");
   // Uppercase prefixes are safe only for unambiguous articles/prepositions. A bare
   // capital D is kept whole: D'Angelo and D'Andrea are surnames, not articles.
-  const m = /^(?:d|m|s|t|v)'/.exec(s) ?? /^(?:l|all|dall|dell|gl|nell|quell|quest|sull|tutt|un)'/i.exec(s);
+  const m = /^(?:d|m|s|t|v)'/.exec(s) ?? /^(?:l|all|dall|dell|gl|nell|quell|quest|sull|tutt|un|m|s|t|v)'/i.exec(s);
   if (!m || m[0].length >= s.length) return null;
   return s.slice(m[0].length);
 }
@@ -39,7 +39,7 @@ export function italianGerundBase(w: string): string {
 const VOWEL = /[aeiouàèìòù]/;
 const PRONOUN = /(?:gliela|gliele|glieli|glielo|gliene|sene|mela|mele|meli|melo|mene|tela|tele|teli|telo|tene|cela|cele|celi|celo|cene|vela|vele|veli|velo|vene|ci|gli|la|le|li|lo|mi|ne|si|ti|vi)$/;
 const STANDARD = /(?:anza|anze|ico|ici|ica|ice|iche|ichi|ismo|ismi|abile|abili|ibile|ibili|ista|iste|isti|istà|istè|istì|oso|osi|osa|ose|mente|atrice|atrici|ante|anti|azione|azioni|atore|atori|logia|logie|uzione|uzioni|usione|usioni|enza|enze|amento|amenti|imento|imenti|amente|ità|ivo|ivi|iva|ive)$/;
-const VERB = /(?:ammo|ando|ano|are|arono|asse|assero|assi|assimo|ata|ate|ati|ato|ava|avamo|avano|avate|avi|avo|emmo|enda|ende|endi|endo|erà|erai|eranno|ere|erebbe|erebbero|erei|eremmo|eremo|ereste|eresti|erete|erò|erono|essero|ete|eva|evamo|evano|evate|evi|evo|Yamo|iamo|immo|irà|irai|iranno|ire|irebbe|irebbero|irei|iremmo|iremo|ireste|iresti|irete|irò|irono|isca|iscano|isce|isci|isco|iscono|issero|ita|ite|iti|ito|iva|ivamo|ivano|ivate|ivi|ivo|ono|uta|ute|uti|uto|ar|ir)$/;
+const VERB = /(?:ammo|ando|ano|are|arono|asse|assero|assi|assimo|ata|ate|ati|ato|ava|avamo|avano|avate|avi|avo|emmo|enda|ende|endi|endo|erà|erai|eranno|ere|erebbe|erebbero|erei|eremmo|eremo|ereste|eresti|erete|erò|erono|essero|ete|eva|evamo|evano|evate|evi|evo|iamo|immo|irà|irai|iranno|ire|irebbe|irebbero|irei|iremmo|iremo|ireste|iresti|irete|irò|irono|isca|iscano|isce|isci|isco|iscono|issero|ita|ite|iti|ito|iva|ivamo|ivano|ivate|ivi|ivo|ono|uta|ute|uti|uto|ar|ir)$/;
 
 /** Region following the first vowel-consonant pair at or after `from`. */
 function region(w: string, from: number): number {

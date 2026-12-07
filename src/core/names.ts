@@ -167,7 +167,7 @@ export function compileTerms(
 // A lexical alternate for Italian elided names: `d'Andrea` also offers `Andrea`
 // without discarding the written token, so an exact registered D'Andrea/L'Aquila
 // still wins over the alternate.
-interface UnitAlt { from: number; to: number; text: string; folded: string }
+interface UnitAlt { text: string; folded: string }
 
 // Words of the text, hyphenated words split into parts that remember their group (Q25).
 interface Unit { from: number; to: number; text: string; folded: string; group: number; alt?: UnitAlt }
@@ -258,7 +258,7 @@ export function findNames(mask: string, table: TermTable, from = 0, to = mask.le
     // or Gabriele d'Annunzio win over the lexical view. A capital bare D stays whole
     // (D'Angelo), so surnames are not split.
     const alt = elided && /^\p{Lu}/u.test(elided)
-      ? { from: tk.to - elided.length, to: tk.to, text: elided, folded: fold(elided) }
+      ? { text: elided, folded: fold(elided) }
       : undefined;
     const folded = fold(tk.text);
     const parts = splitHyphen(tk.text);

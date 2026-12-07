@@ -84,6 +84,7 @@ qualche alcuno alcuna alcuni alcune ognuno ognuna ciascuna nessuna tanto tanta t
 molto molta molti molte poco poca pochi poche tutto tutta tutti tutte ogni ciascuno nessuno nulla niente
 anche ancora sempre mai già non sì no qui qua lì là ora oggi poi allora così solo sola soli soltanto davvero
 quasi appena insieme forse invece proprio persino perfino addirittura almeno piuttosto secondo
+adesso nemmeno neanche insomma infatti appunto subito spesso talvolta affatto altrimenti
 sono sei siamo siete era eri eravamo eravate erano fui fosti fu fummo furono sia siano fosse fossero
 essere stato stata stati state sarà saranno sarebbe sarebbero
 avere ho hai ha abbiamo avete hanno aveva avevo avevi avevano ebbe ebbero avuto avrebbe
