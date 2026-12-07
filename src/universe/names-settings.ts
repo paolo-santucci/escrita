@@ -13,11 +13,12 @@ const lower = (list: readonly string[]): string => list.map((x) => x.toLowerCase
  * list ("(and {list} in English)").
  */
 export function builtinTitlesText(
-  language: "auto" | "pt-BR" | "en",
+  language: "auto" | "pt-BR" | "en" | "it",
   locale: string,
   also: (list: string) => string,
 ): string {
   const lang = matchLang(language, locale);
   if (lang === "en") return lower(NAME_TITLES.en);
+  if (lang === "it") return lower(NAME_TITLES.it);
   return `${lower(NAME_TITLES.pt)} ${also(lower(NAME_TITLES.en))}`;
 }

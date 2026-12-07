@@ -11,6 +11,7 @@ export interface Sentence { from: number; to: number }
 
 /** Lowercase, with the trailing dot, compared against the word before a single ".". */
 export const ABBREVIATIONS: Record<StemLang, ReadonlySet<string>> = {
+  it: new Set(["sig.", "sig.ra.", "sig.na.", "dott.", "dott.ssa.", "dr.", "prof.", "prof.ssa.", "avv.", "ing.", "arch.", "rag.", "geom.", "ecc.", "es.", "p.es.", "pag.", "pagg.", "cap.", "vol.", "art.", "n.", "tel.", "fig.", "s.", "ss.", "on.", "gen.", "col.", "cav.", "p.", "pp."]),
   pt: new Set([
     "sr.", "sra.", "srta.", "srs.", "sras.", "dr.", "dra.", "drs.", "prof.", "profa.", "profs.",
     "d.", "sto.", "sta.", "av.", "pág.", "págs.", "p.", "pp.", "vol.", "vols.", "cap.", "caps.",
@@ -25,7 +26,7 @@ export const ABBREVIATIONS: Record<StemLang, ReadonlySet<string>> = {
 };
 
 /** Abbreviations that can still end a sentence when a capital follows. */
-const CAN_END = new Set(["etc.", "a.m.", "p.m."]);
+const CAN_END = new Set(["etc.", "a.m.", "p.m.", "ecc."]);
 
 const TERMINATORS = ".!?…";
 const DASHES = "—–";

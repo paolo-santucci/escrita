@@ -67,7 +67,26 @@ function build(src: string): ReadonlySet<string> {
   return out;
 }
 
-const SETS: Record<StemLang, ReadonlySet<string>> = { pt: build(PT), en: build(EN) };
+const IT = `
+il lo la i gli le un uno una del dello della dei degli delle al allo alla ai agli alle
+dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle
+di a da in con su per tra fra senza verso contro dopo prima durante sopra sotto dentro fuori
+e o ma se perché poiché mentre quando come che cui quale quali quindi dunque però oppure
+io tu lui lei noi voi loro essi esse egli ella mi ti ci vi si ne me te sé
+mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra nostri nostre vostro vostra vostri vostre
+questo questa questi queste quello quella quelli quelle tale tali altro altra altri altre stesso stessa
+molto molta molti molte poco poca pochi poche tutto tutta tutti tutte ogni ciascuno nessuno nulla niente
+anche ancora sempre mai già non sì no qui qua lì là ora oggi allora così solo soltanto davvero
+sono sei siamo siete era eri eravamo eravate erano fui fosti fu fummo furono sia siano fosse fossero
+essere stato stata stati state sarà saranno sarebbe sarebbero
+avere ho hai ha abbiamo avete hanno aveva avevo avevi avevano ebbe ebbero avuto avrebbe
+fare fatto fatta faceva fecero fece faccio fanno andare andato andava vado vai va vanno
+dire detto detta dico dici dice dicono disse dissero diceva dicevano dicendo
+stare sto stai sta stanno stava stavano potere posso può poteva possono
+dovere deve devono volere vuole voleva vogliono
+`;
+
+const SETS: Record<StemLang, ReadonlySet<string>> = { pt: build(PT), en: build(EN), it: build(IT) };
 
 /** Exposed for tests and for callers that need the size of a list. */
 export function stopWordCount(lang: StemLang): number {

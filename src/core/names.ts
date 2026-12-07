@@ -56,12 +56,14 @@ export interface Candidate { id: string; exact: boolean; origin: TermOrigin }
 
 export interface Occurrence { from: number; to: number; text: string; candidates: readonly Candidate[] }
 
-export function matchLang(setting: "auto" | "pt-BR" | "en", locale: string): StemLang | null {
+export function matchLang(setting: "auto" | "pt-BR" | "en" | "it", locale: string): StemLang | null {
   if (setting === "pt-BR") return "pt";
   if (setting === "en") return "en";
+  if (setting === "it") return "it";
   const code = (locale ?? "").trim().toLowerCase().split(/[-_]/)[0];
   if (code === "pt") return "pt";
   if (code === "en") return "en";
+  if (code === "it") return "it";
   return null;
 }
 
