@@ -40,8 +40,10 @@ function italianLexical(raw: string): string {
 /**
  * Later occurrences of the same word (by its "word" stem) within `echoWindow` words.
  * `breaks` are document offsets (scene breaks, headings) that reset the window.
- * `seenNames` are words the note shows to be names (`inferredNames`); a name repeats
- * by nature, so its capitalized occurrences are never echoes.
+ * `seenNames` are words the note shows to be names (`inferredNames`); their capitalized
+ * occurrences that are in that set are never echoes. A name that appears only at sentence
+ * starts and is neither listed nor inferred can still be flagged (the conservative limit
+ * documented in the audit).
  */
 export function echoes(
   toks: readonly Token[], breaks: readonly number[], o: RuleOptions,
@@ -177,6 +179,14 @@ function finalVowelOnly(a: string, b: string): boolean {
 }
 
 /**
+ * An elided surname is not a misspelling of a listed first name: `D'Andrea` is not
+ * `Andrea`, and `D'Elia` is not `Delia`. The apostrophe is what keeps them apart.
+ */
+function elidedSurname(probe: string, name: string): boolean {
+  return probe.replace(/'/g, "") === name || probe.endsWith(`'${name}`);
+}
+
+/**
  * Capitalized words that look like a listed name misspelled. The listed names come
  * from `o.lists.names`; the rule never reads the list note. Without a language the
  * "name" stem is plain `normalizeWord`.
@@ -212,7 +222,7 @@ export function nameVariants(toks: readonly Token[], sentStarts: ReadonlySet<num
         !nameKeys.has(key(t.text)) && !(elided && nameKeys.has(key(probe))) &&
         !lowered.has(norm) && !(elided && lowered.has(probe))
       ) {
-        flag = names.some((n) => !(lang === "it" && finalVowelOnly(probe, n)) && closeToName(probe, n));
+        flag = names.some((n) => !(lang === "it" && (finalVowelOnly(probe, n) || elidedSurname(probe, n))) && closeToName(probe, n));
       }
       verdict.set(norm, flag);
     }

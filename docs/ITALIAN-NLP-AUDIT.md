@@ -91,8 +91,11 @@ statement: type-unweighted, adversarial, and not representative of prose prevale
 - `src/lens/rules-stem.ts`: echo and fuzzy-name rules now use an Italian lexical view.
   `d'Andrea`/`L'Andrea` are suppressed when Andrea is known or inferred; `l'amore` and
   `amori` still share an echo key. A final-vowel-only guard keeps `Mario`/`Maria` and
-  similar Italian name pairs apart in the fuzzy name rule. This guard is Italian-only;
-  English and Portuguese contracts are unchanged.
+  similar Italian name pairs apart in the fuzzy name rule. The independent review found
+  a second case: capital `D'Andrea`, `D'Angelo` and `D'Elia` were flagged as variants of
+  the listed first names `Andrea`, `Angelo` and `Delia`, because inserting `d'` is within
+  the fuzzy distance. An elided-surname guard now keeps them apart. These guards are
+  Italian-only; English and Portuguese contracts are unchanged.
 - `src/lens/rules-words.ts` and `src/lens/analyze.ts`: automatic name inference
   (`inferredNames`) also reads the capitalized tail of an Italian elided token, so a
   repeated `d'Andrea` is protected with no names list at all. The extra language
@@ -122,7 +125,13 @@ statement: type-unweighted, adversarial, and not representative of prose prevale
   glide (`pa-io`, `no-ia`, `o-pe-ra-io`). A small exact table covers unmarked stressed
   `ì` before a final vowel (`Ma-rì-a`, `Lu-cì-a`, `far-ma-cì-a`, `nos-tal-gì-a`);
   `storia`, `spiaggia` and `camicia` stay two, two and three. Unmarked stress outside
-  that table remains heuristic.
+  that table remains heuristic. The independent review found a second class the glide
+  rule undercounts: `due`, `bue`, `mie`, `zie`, `sue`, `tue`, `rio`, `pio`, `poesie`,
+  the tonic `-ia` nouns (`compagnia`, `cortesia`, `fantasia`, `polizia`, `armonia`,
+  `ironia`, `teoria`, `batteria`, `gelosia`, `follia`, `pazzia`, `malinconia`) and the
+  `-logia`/`-grafia`/`-crazia` words (`biologia`, `filosofia`, `economia`, `democrazia`,
+  `psicologia`, `geografia`), plus `diario`/`cliente`. They are now exact entries; the
+  table is data, not a new suffix rule that would also break `Germania` or `Antonia`.
 - `src/lens/readability.ts` was not changed: Gulpease keeps its published formula,
   `MIN_WORDS = 100`, `MIN_SENTENCES = 3`, raw score and clamped display. Counted letters
   come from the same selected prose tokens (`\p{L}`), so Markdown masks and selections
@@ -141,6 +150,12 @@ statement: type-unweighted, adversarial, and not representative of prose prevale
   `dacché`, `mediante`, `tramite`, `attraverso`, `entro`, `oltre`, `presso`, `ove`, `onde`,
   `ecco`, `po`, `ciò`, `codesto`/`costui`/`colui`/`esso`, `qualche`, `alcuno`/`ognuno` and
   the remaining weak pronouns. These are ordinary function words; echoing them is noise.
+- The independent NLP review found surface-only gaps in the same list: `dove`, `tanto`/
+  `tanta`/`tanti`/`tante`, `quanto`/`quanta`/`quanti`/`quante`, `meno`, `fino`/`sino`,
+  `sola`/`soli`, `propria`/`propri`/`proprie`, `stessi`/`stesse`, `ciascuna`, `nessuna`,
+  the `dare` forms, `ovvero`, `ossia`, `bensì`, `anziché` and `costoro` were still
+  echoed. They are now stop words. `sole` stays content (the noun), so a repeated `sole`
+  is still an echo; `soli` is the adjective/pronoun and is suppressed.
 - `src/core/sentences.ts`: the Italian abbreviation list now covers `cfr.`, `p.es.`,
   `tab.`, `lett.`, `cit.`, `ibid.`, `sez.`/`sezz.`, `sec.`/`secc.`, `min.`, `max.`,
   `cell.`, `fax.`, military and editorial titles, and the month abbreviations
@@ -221,9 +236,12 @@ outstanding gate.
 
 1. **Stemming is not lemmatization.** Snowball conflates homographs and splits irregular
    families. The echo rule can flag `porta`/`porto` as repetition; it can miss
-   `uomo`/`uomini`, `andare`/`andando`, `fare`/`facendo`, `dire`/`dicendo`. A dictionary
-   or contextual lemmatizer would be needed for a real fix, which is out of scope for an
-   offline, dependency-free lens.
+   `uomo`/`uomini`, `andare`/`andando`, `fare`/`facendo`, `dire`/`dicendo`. Ordinary
+   prose adds more overstemming than the adversarial 40+40 set names: `casa`/`caso`,
+   `volto`/`volta`, `colpo`/`colpa`, `parte`/`parto`, `modo`/`moda`, `torto`/`torta`,
+   `pianto`/`pianta`, `corso`/`corsa` share a key. They are pinned as documented false
+   positives, not hidden. A dictionary or contextual lemmatizer would be needed for a
+   real fix, which is out of scope for an offline, dependency-free lens.
 2. **Evaluation is pair-level.** The 40+40 set is type-unweighted and intentionally
    contains ambiguous noun senses. No claim is made about precision/recall on a full
    novel or on the author's prose. The fixture is one short narrative.
@@ -232,21 +250,30 @@ outstanding gate.
    surnames. An explicitly registered spelling (including `L'Aquila`, `Dell'Olio`,
    `Gabriele d'Annunzio`) still matches exactly in the shared matcher. Lowercase
    `d'Andrea` and `L'Andrea` are handled. The fuzzy name rule keeps `Mario`/`Maria`
-   apart for Italian only.
+   and elided surnames (`D'Andrea` vs `Andrea`, `D'Elia` vs `Delia`) apart for Italian only.
 4. **`rimando` is suppressed** even when it is a true gerund, to avoid a noun false
    positive. The same precision-first choice suppresses `crescendo`, `glissando`,
    `accelerando` and the other music terms, and the first person present of common
    `-ere` verbs (`vendo`, `prendo`). `morendo` and `stringendo` are left flagged because
    the gerund reading is at least as common. This is a deliberate precision/recall
    trade-off, not a grammatical claim.
-5. **Gulpease remains approximate.** The syllable counter is heuristic; unmarked stress
-   is handled only by a small exact table, so an unfamiliar word can be off by one.
-   Gulpease is a reading-accessibility formula, not a measure of literary quality. It is
-   shown only with at least 100 words and 3 sentences.
+5. **Gulpease and ASW are different measures.** Gulpease uses the published formula
+   `89 + (300·sentences − 10·letters) / words`; its inputs are prose tokens, so Markdown,
+   selections and dialogue conventions matter, but syllable counting does not. The
+   syllable counter is separately heuristic and still undercounts the tonic `-ia` class
+   beyond the exact table and word-initial `i`+vowel hiatus (`diario`, `cliente`,
+   `triangolo`, `priorità`, `eroina`). The panel's syllables-per-word figure can be off
+   by one; the Gulpease score is not affected by that count. Gulpease is a
+   reading-accessibility estimate, not literary quality, and appears only with at least
+   100 words and 3 sentences.
 6. **No manual Obsidian check here.** The manual gate in `docs/TEST-ITALIAN.md` remains
    open: UI in Italian, real vault, Markdown masks, navigation to marks, export and
    persistence still need a human pass.
-7. **Italian guide scope.** The Italian user guide covers getting started and revision;
+7. **Grouped numbers are two tokens.** The shared word rule has no `.`, so `9.000` is
+   `9` + `000` for word counts and for Gulpease's denominator; letters are unaffected.
+   Changing the shared rule would change English and Portuguese counts, so it is
+   documented rather than changed.
+8. **Italian guide scope.** The Italian user guide covers getting started and revision;
    the extended pages (writing, tracking, publishing, screenplays, the world, features
    and settings) remain in English and Brazilian Portuguese. The language selector, the
    setup and all in-app strings are Italian. Translating the extended pages is the next

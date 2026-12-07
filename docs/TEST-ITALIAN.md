@@ -45,7 +45,7 @@ Audit linguistico, provenienza dei corpus e limiti: `docs/ITALIAN-NLP-AUDIT.md`.
 - Le misure sono ripetibili: `node scripts/evaluate-italian.mjs [cartella-corpus]` verifica gli hash del corpus ufficiale e stampa le metriche fissate; i dati sono in `tests/fixtures/lens/italian-pairs.json` con la loro dichiarazione di limite (per coppia, non pesati, non rappresentativi).
 - Resta solo la prova manuale in Obsidian: la checklist qui sotto.
 
-Limiti noti da verificare a mano: lo stemming è euristico; restano omografi (`porta`/`porto`), verbi irregolari (`uomo`/`uomini`, `andare`/`andando`), nomi con D maiuscola a inizio frase, `rimando` soppresso per prudenza e Gulpease approssimativo. Le eccezioni ai gerundi privilegiano la precisione: `vendo`, `prendo`, `crescendo` e i termini musicali non sono segnalati; `morendo` e `stringendo` sì. I valori Gulpease non misurano il valore letterario.
+Limiti noti da verificare a mano: lo stemming è euristico; restano omografi (`porta`/`porto`, `casa`/`caso`, `volto`/`volta`, `colpo`/`colpa`, `parte`/`parto`, `modo`/`moda`, `torto`/`torta`, `corso`/`corsa`), verbi irregolari (`uomo`/`uomini`, `andare`/`andando`), nomi con D maiuscola a inizio frase, `rimando` soppresso per prudenza. Le eccezioni ai gerundi privilegiano la precisione: `vendo`, `prendo`, `crescendo` e i termini musicali non sono segnalati; `morendo` e `stringendo` sì. Gulpease usa la formula pubblicata e non dipende dal conteggio delle sillabe; il valore “sillabe per parola” è euristico e può sottostimare la classe di `-ia` e l'iato iniziale. Un numero con separatore (`9.000`) conta come due parole per la regola condivisa. I valori Gulpease non misurano il valore letterario.
 
 ## Limiti noti
 

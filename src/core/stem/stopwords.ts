@@ -74,20 +74,21 @@ di a da in con su per tra fra senza verso contro dopo prima durante sopra sotto 
 e ed o od ma se perché poiché mentre quando come che cui quale quali quindi dunque però oppure
 affinché benché purché giacché siccome sebbene qualora allorché laddove dacché finché
 perciò tuttavia eppure pertanto comunque malgrado nonostante mediante tramite attraverso
-entro oltre presso ove onde ecco po
+entro oltre presso ove onde ecco po dove fino sino meno ovvero ossia bensì anziché
 c'è c'era c'erano c'ero c'eri c'eravamo c'eravate
-io tu lui lei noi voi loro essi esse egli ella mi ti ci vi si ne me te sé
+io tu lui lei noi voi loro essi esse egli ella mi ti ci vi si ne me te sé costoro
 ciò codesto codesta codesti codeste costui costei colui colei esso essa
-mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra nostri nostre vostro vostra vostri vostre
-questo questa questi queste quello quella quelli quelle tale tali altro altra altri altre stesso stessa
-qualche alcuno alcuna alcuni alcune ognuno ognuna
+mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra nostri nostre vostro vostra vostri vostre propria propri proprie
+questo questa questi queste quello quella quelli quelle tale tali altro altra altri altre stesso stessa stessi stesse
+qualche alcuno alcuna alcuni alcune ognuno ognuna ciascuna nessuna tanto tanta tanti tante quanto quanta quanti quante
 molto molta molti molte poco poca pochi poche tutto tutta tutti tutte ogni ciascuno nessuno nulla niente
-anche ancora sempre mai già non sì no qui qua lì là ora oggi poi allora così solo soltanto davvero
+anche ancora sempre mai già non sì no qui qua lì là ora oggi poi allora così solo sola soli soltanto davvero
 quasi appena insieme forse invece proprio persino perfino addirittura almeno piuttosto secondo
 sono sei siamo siete era eri eravamo eravate erano fui fosti fu fummo furono sia siano fosse fossero
 essere stato stata stati state sarà saranno sarebbe sarebbero
 avere ho hai ha abbiamo avete hanno aveva avevo avevi avevano ebbe ebbero avuto avrebbe
 fare fatto fatta faceva fecero fece faccio fanno andare andato andava vado vai va vanno
+dare diede dava davano davo davi davamo davate darò darai darà daremo darete daranno darei daresti darebbe daremmo dareste darebbero
 dire detto detta dico dici dice dicono disse dissero diceva dicevano dicendo
 stare sto stai sta stanno stava stavano potere posso può poteva possono
 dovere deve devono volere vuole voleva vogliono

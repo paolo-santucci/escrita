@@ -207,6 +207,26 @@ describe("Italian audit regressions", () => {
   it("does not echo common Italian function words", () => {
     const r = run("Secondo me è giusto. Secondo lui no. Perciò tornò. Perciò restò. Tuttavia sorrise. Tuttavia tacque.");
     expect(r.matches.filter((m) => m.rule === "echo")).toEqual([]);
+    for (const s of [
+      "Dove andiamo? Dove corri?",
+      "Tanto tempo fa. Poi tanto silenzio.",
+      "Quanto costa? Quanto dura?",
+      "Alla fine restò fino a tardi.",
+      "Restarono soli sotto il sole.",
+      "La propria casa e la propria vita.",
+      "Nessuna casa. Nessuna strada.",
+      "Ciascuna donna seguiva ciascuna strada.",
+      "Dare tutto. Dare nulla.",
+      "Stessi gesti, stesse parole.",
+    ]) {
+      expect(run(s).matches.filter((m) => m.rule === "echo"), s).toEqual([]);
+    }
+  });
+
+  it("does not read an elided surname as a first-name variant", () => {
+    const named = { ...options, lists: parseLists("## Nomi\nAndrea\nAngelo\nDelia") };
+    const r = analyze(segment("Poi D'Andrea, D'Angelo e D'Elia uscirono."), named);
+    expect(r.matches.filter((m) => m.rule === "name")).toEqual([]);
   });
 
   it("counts strong-vowel + glide + vowel words", () => {
@@ -221,6 +241,11 @@ describe("Italian audit regressions", () => {
       magia: 3, magie: 3, regia: 2, regie: 2, farmacia: 4, farmacie: 4,
       energia: 4, energie: 4, allegria: 4, allegrie: 4, nostalgia: 4, nostalgie: 4,
       storia: 2, varia: 2, spiaggia: 2, camicia: 3,
+      due: 2, bue: 2, mie: 2, zie: 2, sue: 2, tue: 2, rio: 2, pio: 2, poesie: 4,
+      compagnia: 4, cortesia: 4, fantasia: 4, polizia: 4, armonia: 4, ironia: 4,
+      teoria: 4, batteria: 4, gelosia: 4, follia: 3, pazzia: 3, malinconia: 5,
+      biologia: 5, filosofia: 5, economia: 5, democrazia: 5, psicologia: 5,
+      geografia: 5, diario: 3, cliente: 3,
     };
     for (const [word, count] of Object.entries(words)) expect(syllables(word, "it"), word).toBe(count);
   });

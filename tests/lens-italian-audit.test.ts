@@ -82,6 +82,16 @@ describe("Italian NLP audit: repetition precision and recall", () => {
     const r = analyze(segment("La porta si aprì. Il porto era lontano."), options);
     expect(r.matches.filter((m) => m.rule === "echo").map((m) => m.text)).toEqual(["porto"]);
   });
+
+  it("documents ordinary-prose homographs the word profile cannot separate", () => {
+    const pairs = [
+      ["casa", "caso"], ["volto", "volta"], ["colpo", "colpa"], ["parte", "parto"],
+      ["modo", "moda"], ["torto", "torta"], ["pianto", "pianta"], ["corso", "corsa"],
+    ] as const;
+    for (const [a, b] of pairs) expect(stem(a, "it"), `${a}/${b}`).toBe(stem(b, "it"));
+    const r = analyze(segment("In quel caso tornò a casa. La prima volta che gli vide il volto."), options);
+    expect(r.matches.filter((m) => m.rule === "echo").map((m) => m.text)).toEqual(["casa", "volto"]);
+  });
 });
 
 describe("Italian NLP audit: challenge corpus", () => {

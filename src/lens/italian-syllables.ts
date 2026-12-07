@@ -12,6 +12,19 @@ const EXCEPTIONS: Readonly<Record<string, number>> = {
   magia: 3, magie: 3,
   farmacia: 4, farmacie: 4, energia: 4, energie: 4,
   allegria: 4, allegrie: 4, nostalgia: 4, nostalgie: 4,
+  // Very common words with a tonic weak vowel before a final vowel: du-e, bu-e,
+  // mi-e, zi-e, su-e, tu-e, ri-o, pi-o, po-e-si-e. The scan merges the glide.
+  bue: 2, due: 2, mie: 2, zie: 2, sue: 2, tue: 2, rio: 2, pio: 2, poesie: 4,
+  // The -ia class with a tonic i before the final a (com-pa-gni-a, cor-te-si-a,
+  // ar-mo-ni-a, i-ro-ni-a, te-o-ri-a), including the -logia/-grafia/-crazia words
+  // that are undercounted by one.
+  compagnia: 4, compagnie: 4, cortesia: 4, cortesie: 4, fantasia: 4, fantasie: 4,
+  polizia: 4, polizie: 4, armonia: 4, armonie: 4, ironia: 4, ironie: 4,
+  teoria: 4, teorie: 4, batteria: 4, batterie: 4, gelosia: 4, gelosie: 4,
+  follia: 3, follie: 3, pazzia: 3, pazzie: 3, malinconia: 5, malinconie: 5,
+  biologia: 5, biologie: 5, filosofia: 5, filosofie: 5, economia: 5, economie: 5,
+  democrazia: 5, democrazie: 5, psicologia: 5, psicologie: 5,
+  geografia: 5, geografie: 5, diario: 3, diari: 3, cliente: 3, clienti: 3,
 };
 const VOWEL = /[aeiouàèéìòóù]/;
 const WEAK = /[iu]/;
