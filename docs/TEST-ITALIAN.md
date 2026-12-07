@@ -1,6 +1,6 @@
 # Prova di accettazione in Obsidian
 
-Branch: `feature/italian-localization`. Usare un vault di prova; non sovrascrivere il plugin installato nel vault di lavoro.
+Branch: `feature/italian-localization`. Usare un vault di prova; non sovrascrivere il plugin installato nel vault di lavoro. Riepilogo delle verifiche, correzioni e limiti: `docs/REPORT-ITALIAN-DELIVERY.md`.
 
 ## Build locale (Node.js 20)
 

@@ -1,0 +1,151 @@
+# Italian localization and Revision Lens: delivery report
+
+Date: 2026-12-07. Branch: `feature/italian-localization`. Base: `main` at
+`89e6dd0d9eedb05d36271d2fb69b0995a5690e91`. No merge, no release, no change to
+`main`, and no write into the production vault or the author's manuscripts.
+
+The linguistic evidence, corpus provenance and limits are in
+[`ITALIAN-NLP-AUDIT.md`](ITALIAN-NLP-AUDIT.md). The by-hand acceptance checklist is
+[`TEST-ITALIAN.md`](TEST-ITALIAN.md). This page is the delivery summary: what was
+checked, what was corrected, what is still open, and where the installable package is.
+
+## 1. Verification actually run
+
+Both the container's Node 24.18.0 and Node 20.20.2 (the version CI pins) were used.
+No check below is simulated or inferred.
+
+| Command | Node 24 | Node 20 |
+|---|---|---|
+| `npm ci` | passed | n/a (install done once) |
+| `npm run lint` | zero warnings | zero warnings |
+| `npm run typecheck` | passed | passed |
+| `npm test` | 252 files, 5,905 passed, 1 skipped, 0 failed | same |
+| timing project | 10 passed, 1 skipped | same |
+| `npm run build` | passed | passed |
+| `npm run test:bundle` | 4/4 | 4/4 |
+| `node scripts/evaluate-italian.mjs` | 37,426/37,426 exact Snowball agreement; pinned expectations ok | same |
+
+The full suite includes the earlier English and Brazilian Portuguese tests. No test was
+removed, disabled or weakened. The Node 20 run used `npx node@20` to execute the project's
+own `tsc`, `eslint`, `vitest` and `esbuild` entry points.
+
+Performance: an Italian full lens pass on about 9,400 words took 24–39 ms per pass in the
+local container (Node 24). The stemmer is memoized; no quadratic work was introduced.
+Dialogue, rhythm and readability keep their existing linear passes.
+
+Offline: no network API was added. `tests/no-network.test.ts` passes against the built
+`main.js`, and the built bundle was produced with the existing esbuild pipeline.
+
+## 2. Corrections introduced in this review
+
+The first pass on the branch had the Italian dictionaries and the main locale plumbing.
+This review found and fixed the following.
+
+### False positives that are now covered by tests
+
+- **Gerunds.** Italian first-person present forms of `-ere` verbs (`vendo`, `prendo`,
+  `scendo`, `attendo`, `difendo`…) and nouns/adjectives in `-ando`/`-endo` (`blando`,
+  `brando`, `educando`, `laureando`, `dottorando`, `referendo`) were marked as gerunds.
+  They are now exceptions. Music terms used as nouns (`crescendo`, `glissando`,
+  `accelerando`…) are exceptions too. `morendo` and `stringendo` stay flagged because
+  their gerund reading is common.
+- **Adverbs and named exceptions.** `quando`, `comando`, `secondo`, `stupendo` and
+  `clemente` are explicitly tested as neither gerunds nor adverbs. The `-mente` rule keeps
+  its non-adverb exceptions.
+- **Names.** Sentence-initial `Mario`/`Maria` no longer echo each other when no names list
+  exists: capitalised Italian pairs that differ only in the final vowel are kept apart.
+  The earlier occurrence stays in the window, so a real repetition of the same name is
+  still found. `d'Andrea`/`L'Andrea`/`un'Elena` are read through their tails; `D'Angelo` and
+  registered `L'Aquila`, `Dell'Olio`, `Gabriele d'Annunzio` stay whole. `Gabriele
+  d'Annunzio` remains one name run.
+- **Syllables.** `regia`/`regie` were wrongly listed as three syllables; standard Italian is
+  *rè-gia* (two). The exact exception was removed and pinned by a test.
+
+### Localization and text correctness
+
+- **Threads sample.** The empty threads panel showed the English sample in an Italian
+  vault. It now uses `la domanda`, with English only as the fallback for unsupported
+  locales.
+- **Plural agreement.** `Manca 1 giorno` / `mancano N parole` are now correct in the
+  pacing messages; the setup summary no longer says `Creati … e modificate …` when the
+  count is one.
+- **Number formatting.** `fmt`, the explorer and the export count ask for grouping
+  explicitly. Italian CLDR leaves four-digit numbers ungrouped (`9000`); Italian prose and
+  the guides write `9.000`. English and Portuguese output is unchanged.
+- **Italian description text.** The generic Italian gerund description no longer mentions
+  the Portuguese `vou estar ligando`; the dialogue-dash description includes Italian;
+  `lens.notice.notName` no longer forces a masculine participle on a word.
+- **Abbreviations.** Italian sentence segmentation now covers `cfr.`, `p.es.`, `tab.`,
+  `lett.`, `cit.`, `ibid.`, `sez.`/`sezz.`, `sec.`/`secc.`, `min.`, `max.`, `cell.`,
+  `fax.`, editorial and military titles, and `gen.`…`dic.`. Tests keep “il 12 gen. 2026”
+  and “pag. 12 e fig. 3” inside one sentence.
+- **Dialogue.** The Italian fixture is now analysed with the guillemets style it uses;
+  the dialogue share is 8 words, not zero. The Italian guide explains the quote-style
+  setting.
+- **Stop words.** Common function words (`secondo`, `perciò`, `tuttavia`, `eppure`,
+  `pertanto`, `comunque`, `sebbene`, `qualora`, `allorché`, `laddove`, `finché`,
+  `mediante`, `tramite`, `attraverso`, `entro`, `oltre`, `presso`, `ove`, `onde`, `ecco`,
+  `po`, `ciò`, `codesto`/`costui`/`colui`/`esso`, `qualche`, `alcuno`/`ognuno`, weak
+  pronouns) no longer count as echoes.
+
+### Export and packaging
+
+- The Italian A4 manuscript preset was exercised in Markdown, DOCX and EPUB tests:
+  `Capitolo n: title`, `di {name}`, `FINE`, `Indice`, `Inizio del contenuto`,
+  `dc:language`/`w:lang` `it`, `(IT)` in the file name and `9.000` grouping.
+- The Snowball Italian algorithm is BSD-3-Clause. Its copyright notice now ships in
+  `THIRD_PARTY_NOTICES.md` and in the banner of the built `main.js`.
+
+### Tests and documentation added
+
+- `tests/lens-italian.test.ts`: full fixture counts, exact offsets, Gulpease raw score,
+  dialogue share, gerund/adverb/name/syllable regressions.
+- `tests/lens-italian-audit.test.ts`: hand-labelled stem families, measured under/over
+  stemming, curated echo precision/recall, abbreviation segmentation.
+- `tests/export-*`: Italian preset coverage in Markdown, DOCX, EPUB and file names.
+- `tests/fixtures/lens/italian-pairs.json` and `scripts/evaluate-italian.mjs`: reproducible
+  offline evaluation with pinned corpus hashes.
+- `docs/ITALIAN-NLP-AUDIT.md`, `docs/TEST-ITALIAN.md`, `docs/PLAN-ITALIAN.md`,
+  `docs/ARCHITECTURE.md`, `CONTEXT.md`, `README.md` and the two Italian guide pages.
+
+## 3. Installable package
+
+- Path: `dist/escrita-1.3.1-italian.zip` (not committed; `dist/` is ignored).
+- Contents: `main.js`, `manifest.json`, `styles.css`; no `data.json`.
+- SHA-256 of the ZIP: `f50470df4fd5f85dc8814f08a4fb73b576edfd5ebd65c886933688df924ca618`.
+- Built from `manifest.json` version `1.3.1`, `minAppVersion` `1.13.0`.
+
+Manual install: copy the three files into `<test vault>/.obsidian/plugins/escrita/`,
+reload Obsidian, enable Escrita, and keep the vault's existing `data.json`. Do not copy
+the package over the production vault.
+
+## 4. Known limits and open problems
+
+1. **Stemming is not lemmatization.** Snowball keeps homographs together
+   (`porta`/`porto`) and misses irregular families (`uomo`/`uomini`,
+   `andare`/`andando`). The echo rule can still flag the former and miss the latter.
+2. **Pair-level evaluation.** The 40 + 40 challenge set is type-unweighted and
+   adversarial; 81.8% precision and 90.0% recall are not claims about a full novel.
+3. **Precision-first gerund rule.** `vendo`, `prendo`, `crescendo`, `glissando` and the
+   other listed forms are never marked; a genuine gerund with one of those exact surface
+   forms is missed. This is deliberate.
+4. **Name handling is conservative.** A sentence-initial capital bare `D'Angelo` is
+   skipped by the name-run rule; an explicitly registered spelling still matches. The
+   fuzzy name rule and the echo guard are Italian-only.
+5. **Gulpease is approximate.** The syllable counter is heuristic, unmarked stress is
+   handled by a small exact table, and the formula is a reading-accessibility estimate,
+   not literary quality. It appears only with at least 100 words and 3 sentences.
+6. **Italian guide scope.** Getting started and the revision lens are in Italian. The
+   extended guide pages (writing, tracking, publishing, screenplays, the world, features
+   and settings) remain in English and Brazilian Portuguese. All in-app strings, the
+   setup, the defaults and the export preset are Italian.
+7. **Manual Obsidian pass still required.** UI in a real vault, Markdown masks, navigation
+   to marks, export files opened in Word/EPUB readers, persistence across restart and the
+   mobile-safe checks need a human. The phone gate remains waived, as before.
+
+## 5. Manual acceptance
+
+Use `docs/TEST-ITALIAN.md`. It has the build commands, the install note for the ZIP, the
+checklist (including the new false-positive cases, guillemets dialogue, number grouping
+and export metadata) and the limits to confirm by hand. Stop here until that pass is done:
+no merge and no release were performed.
