@@ -27,14 +27,16 @@ function listWords(entries: readonly string[]): string[] {
 
 /**
  * The lexical form of an Italian token for stop-word and name comparisons.
- * `l'amore` and `d'Andrea` become `amore`/`andrea`, while a capital bare D keeps
- * the whole literal: D'Angelo and D'Andrea are surnames, not articles.
+ * `l'amore` and `d'Andrea` become `amore`/`andrea`, and capital `S'era`/`M'era`/
+ * `T'era`/`V'era` reduce like their lowercase forms. A capital bare D and capital
+ * Dell/Dall keep the whole literal: D'Angelo, D'Andrea, Dell'Olio and Dall'Acqua
+ * are surnames, not articles.
  */
 function italianLexical(raw: string): string {
   const tail = italianNameElisionTail(raw);
   if (tail) return normalizeWord(tail);
   const norm = normalizeWord(raw);
-  return /^\p{Ll}/u.test(raw) ? italianLexicalWord(norm) : norm;
+  return /^\p{Ll}/u.test(raw) || /^[MSTV]'/u.test(raw) ? italianLexicalWord(norm) : norm;
 }
 
 /**

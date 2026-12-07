@@ -131,6 +131,18 @@ describe("Italian audit regressions", () => {
     expect(runs[2].from).toBe(text.indexOf("D'Angelo"));
   });
 
+  it("keeps Dell'Olio and Dall'Acqua literal", () => {
+    const text = "Poi Dell'Olio e Dall'Acqua uscirono.";
+    const md = segment(text);
+    const runs = nameRuns(tokens(text), sentences(text, md, "it"), text, "it");
+    expect(runs.map((r) => r.text)).toEqual(["Dell'Olio", "Dall'Acqua"]);
+    expect(runs[0].from).toBe(text.indexOf("Dell'Olio"));
+    expect(runs[1].from).toBe(text.indexOf("Dall'Acqua"));
+    const place = "Poi Palazzo dello Sport aprì.";
+    const placeRuns = nameRuns(tokens(place), sentences(place, segment(place), "it"), place, "it");
+    expect(placeRuns.map((r) => r.text)).toEqual(["Palazzo dello Sport"]);
+  });
+
   it("keeps a multiword run together across d'Annunzio", () => {
     const text = "Poi Gabriele d'Annunzio parlò.";
     const md = segment(text);
@@ -150,6 +162,14 @@ describe("Italian audit regressions", () => {
     expect(occ.map((o) => o.text)).toEqual(["d'Elena", "D'Angelo"]);
     expect(occ[0].from).toBe(text.indexOf("d'Elena"));
     expect(occ[1].from).toBe(text.indexOf("D'Angelo"));
+  });
+
+  it("does not match a surname tail as a registered common name", () => {
+    const table = compileTerms([
+      { id: "olio", name: "Olio", aliases: [], person: false, firstName: false, caseSensitive: false, ignore: [] },
+      { id: "acqua", name: "Acqua", aliases: [], person: false, firstName: false, caseSensitive: false, ignore: [] },
+    ], { lang: "it", extraTitles: [] });
+    expect(findNames("Poi Dell'Olio e Dall'Acqua.", table)).toEqual([]);
   });
 
   it("keeps exact registered L'Aquila, Dell'Olio and Gabriele d'Annunzio", () => {
@@ -236,6 +256,12 @@ describe("Italian audit regressions", () => {
     expect(r.matches.filter((m) => m.rule === "name")).toEqual([]);
   });
 
+  it("still flags a real near miss of a listed name", () => {
+    const named = { ...options, lists: parseLists("## Nomi\nMaria") };
+    const r = analyze(segment("Maira rise. Maria pianse."), named);
+    expect(r.matches.filter((m) => m.rule === "name").map((m) => m.text)).toEqual(["Maira"]);
+  });
+
   it("counts strong-vowel + glide + vowel words", () => {
     for (const [word, count] of Object.entries({ paio: 2, noia: 2, operaio: 4, maiale: 3, aiuto: 3 })) {
       expect(syllables(word, "it"), word).toBe(count);
@@ -299,6 +325,8 @@ describe("Italian audit regressions", () => {
     expect(runs.map((r) => r.text)).toEqual(["Elena", "Andrea"]);
     expect(runs[0].from).toBe(text.indexOf("Elena"));
     expect(runs[1].from).toBe(text.indexOf("Andrea"));
+    const e = "È Maria a parlare.";
+    expect(nameRuns(tokens(e), sentences(e, segment(e), "it"), e, "it").map((r) => r.text)).toEqual(["Maria"]);
   });
 
   it("keeps Italian abbreviations and month names inside a sentence", () => {

@@ -48,7 +48,7 @@ export interface NameRun {
 /** Lowercase words that join two capitalized words into one name, by language. */
 export const NAME_JOINERS: Record<StemLang, readonly string[]> = {
   pt: ["de", "da", "do", "das", "dos"],
-  it: ["di", "de", "del", "della", "dei", "degli", "delle", "da"],
+  it: ["di", "de", "del", "dello", "della", "dei", "degli", "delle", "da"],
   en: [],
 };
 

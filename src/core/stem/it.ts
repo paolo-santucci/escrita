@@ -20,10 +20,16 @@ export function italianLexicalWord(w: string): string {
 /** The tail of an elided name (`d'Andrea` → `Andrea`), or null when the token is not one. */
 export function italianNameElisionTail(w: string): string | null {
   const s = w.replace(/’/g, "'");
-  // Uppercase prefixes are safe only for unambiguous articles/prepositions. A bare
-  // capital D is kept whole: D'Angelo and D'Andrea are surnames, not articles.
-  const m = /^(?:d|m|s|t|v)'/.exec(s) ?? /^(?:l|all|dall|dell|gl|nell|quell|quest|sull|tutt|un|m|s|t|v)'/i.exec(s);
+  const m = /^(\p{L}+)'/u.exec(s);
   if (!m || m[0].length >= s.length) return null;
+  const prefix = m[1];
+  const lower = prefix.toLowerCase();
+  const lowerOnly = ["d", "m", "s", "t", "v"];
+  const articles = ["l", "all", "dall", "dell", "gl", "nell", "quell", "quest", "sull", "tutt", "un"];
+  if (!lowerOnly.includes(lower) && !articles.includes(lower)) return null;
+  // Lowercase d'/dell'/dall' is an article or preposition; a capital bare D or a
+  // capital Dell/Dall is a surname particle (D'Angelo, Dell'Olio, Dall'Acqua).
+  if (prefix !== lower && (lowerOnly.includes(lower) || lower === "dell" || lower === "dall")) return null;
   return s.slice(m[0].length);
 }
 

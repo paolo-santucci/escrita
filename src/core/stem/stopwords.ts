@@ -76,7 +76,7 @@ affinché benché purché giacché siccome sebbene qualora allorché laddove dac
 perciò tuttavia eppure pertanto comunque malgrado nonostante mediante tramite attraverso
 entro oltre presso ove onde ecco po dove fino sino meno ovvero ossia bensì anziché
 c'è c'era c'erano c'ero c'eri c'eravamo c'eravate
-io tu lui lei noi voi loro essi esse egli ella mi ti ci vi si ne me te sé costoro
+io tu lui lei noi voi loro essi esse egli ella mi ti ci vi si ne me te sé costoro ce
 ciò codesto codesta codesti codeste costui costei colui colei esso essa
 mio mia miei mie tuo tua tuoi tue suo sua suoi sue nostro nostra nostri nostre vostro vostra vostri vostre propria propri proprie
 questo questa questi queste quello quella quelli quelle tale tali altro altra altri altre stesso stessa stessi stesse
@@ -87,11 +87,11 @@ quasi appena insieme forse invece proprio persino perfino addirittura almeno piu
 adesso nemmeno neanche insomma infatti appunto subito spesso talvolta affatto altrimenti
 sono sei siamo siete era eri eravamo eravate erano fui fosti fu fummo furono sia siano fosse fossero
 essere stato stata stati state sarà saranno sarebbe sarebbero
-avere ho hai ha abbiamo avete hanno aveva avevo avevi avevano ebbe ebbero avuto avrebbe
-fare fatto fatta faceva fecero fece faccio fanno andare andato andava vado vai va vanno
-dare diede dava davano davo davi davamo davate darò darai darà daremo darete daranno darei daresti darebbe daremmo dareste darebbero
+avere ho hai ha abbiamo avete hanno aveva avevo avevi avevano ebbe ebbero avuto avrebbe è
+fare fatto fatta faceva fecero fece faccio fanno fa andare andato andava vado vai va vanno
+dare diede dava davano davo davi davamo davate darò darai darà daremo darete daranno darei daresti darebbe daremmo dareste darebbero dà do
 dire detto detta dico dici dice dicono disse dissero diceva dicevano dicendo
-stare sto stai sta stanno stava stavano potere posso può poteva possono
+stare sto stai sta stanno stava stavano sa so potere posso può poteva possono
 dovere deve devono volere vuole voleva vogliono
 `;
 
